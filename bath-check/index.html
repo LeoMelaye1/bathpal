@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Should Your Bathroom Remodel Cost in 2026? | Bath Pal</title>
+<meta name="description" content="Answer 4 quick questions about your bathroom and get a free report with a 2026 price range for a remodel, walk-in shower, walk-in tub or new bathroom.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/bathpal-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2463eb; --blue-d:#1d4ed8; --navy:#14284b; --ink:#1b2a41; --muted:#5d6b80;
+  --line:#e3e9f1; --bg:#f5f8fc; --soft:#eef4ff; --orange:#ff7a1a; --orange-d:#ec6a0b;
+  --red:#c62828; --amber:#a86400; --green:#1f8a4c;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+
+.hdr{background:#fff;border-bottom:1px solid var(--line)}
+.hdr .in{max-width:760px;margin:0 auto;padding:0 18px;height:60px;display:flex;align-items:center;gap:8px}
+.hdr .mark{width:36px;height:auto}
+.hdr .word{height:22px;width:auto}
+
+.hero{background:linear-gradient(135deg,#1d4ed8 0%,#2f6bff 55%,#4f8dff 100%);color:#fff;text-align:center;padding:30px 20px 74px}
+.hero h1{margin:0 auto;max-width:760px;font-weight:800;font-size:clamp(27px,5vw,44px);line-height:1.12;letter-spacing:-.02em}
+.hero p{margin:12px auto 0;max-width:600px;font-size:clamp(16px,2.2vw,19px);color:rgba(255,255,255,.92)}
+
+.tool{max-width:640px;margin:-52px auto 0;padding:0 14px 40px;position:relative}
+.card{background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(20,40,75,.14);padding:22px 20px 26px}
+.prog{margin:0 0 20px}
+.part{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.track{height:6px;background:#e4eaf0;border-radius:3px;overflow:hidden}
+.track div{height:100%;width:0;background:var(--orange);transition:width .35s ease}
+
+.step h2{margin:0;font-size:clamp(23px,4vw,30px);line-height:1.18;font-weight:800;letter-spacing:-.01em;outline:0}
+.sub{margin:8px 0 0;font-size:16.5px;color:var(--muted)}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:focus-visible{border-color:var(--blue);background:var(--soft);outline:0}
+@media (hover:hover){.opt:hover{border-color:#b9cdf5}}
+.opt strong{font-size:17px;font-weight:600}
+.opt span{font-size:14px;color:var(--muted);margin-top:2px}
+.opt.was{border-color:var(--blue)}
+.multi .opt{flex-direction:row;align-items:center;gap:12px}
+.multi .opt::before{content:"";flex:none;width:20px;height:20px;border:2px solid #c9d5e3;border-radius:5px;background:#fff}
+.multi .opt[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+.multi .opt[aria-pressed=true]::before{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff}
+
+.fields{margin:18px 0 0;display:grid;gap:14px}
+.fields label{font-size:15px;font-weight:600}
+.fields input{width:100%;margin-top:6px;padding:13px 14px;font-size:17px;border:2px solid var(--line);border-radius:10px;outline:0;background:#fff}
+.fields input:focus{border-color:var(--blue)}
+.btn{display:inline-block;margin-top:16px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:700;font-size:18px;padding:15px 26px;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--orange-d)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.back{display:block;margin:16px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:15px;padding:6px}
+.err{color:var(--red);font-size:15px;margin:12px 0 0}
+.fine{font-size:12.5px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+
+.build{list-style:none;padding:0;margin:20px 0 0}
+.build li{padding:11px 0 11px 28px;position:relative;font-size:17px;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;border-bottom:1px solid var(--line)}
+.build li.on{opacity:1;transform:none}
+.build li::before{content:"";position:absolute;left:4px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--blue)}
+
+.report h2{text-align:center}
+.raddr{text-align:center;color:var(--muted);margin:6px 0 0;font-size:15.5px}
+.risk{margin-top:20px;border-radius:12px;padding:18px;background:var(--bg)}
+.risk .lvl{margin:0;font-size:15px;color:var(--muted)}
+.risk .lvl b{font-size:16px}
+.lvl-high b{color:var(--red)}.lvl-moderate b{color:var(--amber)}.lvl-low b{color:var(--green)}
+.meter{position:relative;display:flex;height:12px;margin:12px 0 6px}
+.meter span{flex:1}
+.meter .z1{background:#86BC8B;border-radius:6px 0 0 6px}
+.meter .z2{background:#E8B655}
+.meter .z3{background:#D9665E;border-radius:0 6px 6px 0}
+.meter i{position:absolute;top:-5px;width:5px;height:22px;margin-left:-2.5px;background:var(--ink);border-radius:2px}
+.meter-l{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.risk h3{margin:14px 0 4px;font-size:clamp(21px,3.6vw,26px);line-height:1.2}
+.risk .rs{margin:0;color:var(--muted);font-size:14.5px}
+.rsec{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.rsec h3{margin:0 0 10px;font-size:20px}
+.told{margin:0;padding-left:20px;font-size:16.5px}
+.told li{margin:6px 0}
+.find{margin:0 0 14px;font-size:16.5px}
+.find b{display:block;font-size:17.5px;margin-bottom:2px}
+.price-big{font-size:clamp(32px,7vw,46px);font-weight:800;line-height:1.1;margin:2px 0 0;letter-spacing:-.01em}
+.rows{display:grid;gap:8px;margin-top:10px}
+.rows div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:15.5px;background:#fff}
+.rows b{white-space:nowrap}
+.small{font-size:15.5px;margin:10px 0 0}
+.cta{margin-top:24px;background:var(--soft);border-radius:12px;padding:20px 18px 22px}
+.cta h3{margin:0;font-size:clamp(21px,3.6vw,26px);line-height:1.2}
+.cta ol{margin:12px 0 0;padding-left:22px;font-size:16.5px}
+.cta ol li{margin:6px 0}
+.cta .btn{display:block;width:100%;margin:16px 0 0}
+.cta .small{text-align:center}
+
+.info{padding:34px 18px}
+.info .in{max-width:760px;margin:0 auto}
+.info h3{margin:0;font-size:21px}
+.info p{margin:12px 0 0;font-size:15px;color:var(--muted)}
+.info table{width:100%;border-collapse:collapse;margin-top:14px;background:#fff;font-size:14.5px;border-radius:10px;overflow:hidden}
+.info th,.info td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+footer{background:var(--navy);color:rgba(255,255,255,.75);padding:28px 20px 44px;text-align:center;font-size:13.5px}
+footer p{max-width:680px;margin:0 auto 8px}
+.preview{position:fixed;left:0;right:0;bottom:0;background:#FFF4CC;color:#5A4500;font-size:13px;text-align:center;padding:7px 12px;z-index:9}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+@media (max-width:560px){
+  .hero{padding:24px 16px 66px}
+  .card{padding:18px 16px 22px}
+  .info th:nth-child(3),.info td:nth-child(3){font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr"><div class="in"><img class="mark" src="/img/bathpal-mark.png" alt=""><img class="word" src="/img/bathpal-wordmark.png" alt="Bath Pal"></div></header>
+
+<section class="hero">
+  <h1 id="heroTitle">What should your bathroom remodel cost in 2026?</h1>
+  <p id="heroSub">Answer 4 quick questions about your bathroom and get a free report with a realistic price range. It takes under 2 minutes.</p>
+</section>
+
+<main class="tool">
+  <div class="card">
+    <div class="prog" id="prog">
+      <p class="part" id="partLabel"></p>
+      <div class="track"><div id="bar"></div></div>
+    </div>
+
+    <section class="step" id="s-q">
+      <h2 id="qTitle" tabindex="-1"></h2>
+      <p class="sub" id="qSub" hidden></p>
+      <div class="opts" id="qOpts"></div>
+      <button class="btn wide" type="button" id="qNext" hidden disabled>Continue</button>
+    </section>
+
+    <section class="step" id="s-renter" hidden>
+      <h2 tabindex="-1">Thanks for checking</h2>
+      <p class="sub">A remodel needs the owner's OK, so this report is for homeowners. If you rent, send this page to your landlord so they can get their own report.</p>
+      <button class="btn" type="button" id="restart">Start over</button>
+    </section>
+
+    <section class="step" id="s-contact" hidden>
+      <h2 tabindex="-1">Your bathroom report is ready</h2>
+      <p class="sub" id="teaser"></p>
+      <form class="fields" id="contactForm" novalidate>
+        <label>Full name<input id="name" autocomplete="name" placeholder="First and last name"></label>
+        <label>Mobile phone<input id="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555"></label>
+        <label>Street address<input id="street" autocomplete="address-line1" placeholder="Street address of the home"></label>
+        <label>ZIP code<input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="5 digits"></label>
+        <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn wide" type="submit" id="seeReport">See my report</button>
+        <p class="fine">By tapping See my report, you agree that Bath Pal and the licensed contractor it connects you with may call and text you at this number about your bathroom, including with automated technology. Consent is not a condition of any purchase. Message and data rates may apply. Reply STOP to opt out.</p>
+      </form>
+      <p class="err" id="contactErr" hidden></p>
+    </section>
+
+    <section class="step" id="s-build" hidden>
+      <h2 tabindex="-1">Building your bathroom report</h2>
+      <ul class="build" id="buildList" aria-live="polite"></ul>
+    </section>
+
+    <section class="step report" id="s-report" hidden>
+      <h2 tabindex="-1">Your bathroom report</h2>
+      <p class="raddr" id="rAddr"></p>
+
+      <div class="risk" id="rRisk">
+        <p class="lvl" id="rLvl">How urgent it is, based on your answers: <b id="rLevel"></b></p>
+        <div class="meter" aria-hidden="true"><span class="z1"></span><span class="z2"></span><span class="z3"></span><i id="rMark"></i></div>
+        <div class="meter-l" aria-hidden="true"><span>Low</span><span>Moderate</span><span>High</span></div>
+        <h3 id="rHead"></h3>
+        <p class="rs">Based on what you told us. Only an in-home visit can confirm it.</p>
+      </div>
+
+      <div class="rsec">
+        <h3>What you told us</h3>
+        <ul class="told" id="rTold"></ul>
+      </div>
+
+      <div class="rsec">
+        <h3>What it means</h3>
+        <div id="rFind"></div>
+      </div>
+
+      <div class="rsec">
+        <h3 id="rPriceTitle"></h3>
+        <div id="rPrice"></div>
+        <div class="rows" id="rRef"></div>
+        <p class="small" id="rNote"></p>
+        <p class="fine" id="rFine"></p>
+      </div>
+
+      <div class="rsec" id="rWait" hidden>
+        <h3>What waiting can add</h3>
+        <p class="small">If water keeps getting into the floor or walls, these bills come on top of the remodel:</p>
+        <div class="rows">
+          <div><span>Water damage restoration</span><b>$1,200 to $5,000</b></div>
+          <div><span>Mold remediation</span><b>$1,500 to $9,000</b></div>
+        </div>
+        <p class="fine">National ranges from Fixr's cost guides: water damage restoration averages $3,000 (updated Jan 2025) and mold remediation averages $3,500 (updated Aug 2025).</p>
+      </div>
+
+      <div class="cta" id="rNext"></div>
+    </section>
+
+    <button class="back" type="button" id="backBtn" hidden>Back</button>
+  </div>
+</main>
+
+<section class="info">
+  <div class="in">
+    <h3>Where these numbers come from</h3>
+    <table>
+      <thead><tr><th>What</th><th>Number</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Walk-in shower, installed</td><td>$5,000 to $11,000, average $8,000. A custom 60 by 60 inch curbless shower can run $20,000 or more</td><td>Fixr, Walk-In Shower Cost, updated Mar 2025 (national)</td></tr>
+        <tr><td>Tub to walk-in shower conversion</td><td>Average $8,000</td><td>Fixr, same guide</td></tr>
+        <tr><td>Bathroom remodel</td><td>$6,000 to $18,000, average $12,000. Full gut renovation $9,000 to $30,000+. Guest bathroom $3,500 to $20,000. Primary bathroom $7,000 to $30,000</td><td>Fixr, Bathroom Remodel Cost, updated Jan 2026 (national)</td></tr>
+        <tr><td>Midrange full update of a 5 by 7 bathroom</td><td>$26,138, with about 80% recouped at resale</td><td>Remodeling magazine, Cost vs Value 2025 (national)</td></tr>
+        <tr><td>Accessible remodel with a curbless walk-in shower</td><td>$42,183</td><td>Cost vs Value 2025 (national)</td></tr>
+        <tr><td>Upscale bathroom, expanded to 100 sq ft</td><td>$81,612</td><td>Cost vs Value 2025 (national)</td></tr>
+        <tr><td>Walk-in tub, installed</td><td>About $4,600 for a standard 60 by 32 inch tub, and $1,800 to $20,000+ overall. Remodeling to fit one: $5,000 to $15,000+. With a full bathroom remodel: $10,000 to $25,000</td><td>This Old House, Walk-In Tub Cost, updated Jun 2026</td></tr>
+        <tr><td>Adding a bathroom</td><td>$10,000 to $35,000, average $20,000. A full bathroom $15,000 to $35,000</td><td>Fixr, Bathroom Addition Cost, updated Jan 2026 (national)</td></tr>
+        <tr><td>New bathroom built onto the house</td><td>6 by 8 foot bathroom $60,645. Primary bath added to a bedroom $111,255</td><td>Cost vs Value 2025 (national)</td></tr>
+        <tr><td>Bathroom injuries</td><td>About 234,000 people 15 and older treated in U.S. emergency rooms in 2008. 81% were falls, the highest rates were in or around the tub or shower, and rates rose with age</td><td>CDC, MMWR, June 2011</td></tr>
+        <tr><td>Mold</td><td>Usually won't grow if wet materials are dried within 24 to 48 hours</td><td>EPA, A Brief Guide to Mold, Moisture and Your Home</td></tr>
+        <tr><td>Water damage restoration</td><td>$1,200 to $5,000, average $3,000</td><td>Fixr, Jan 2025 (national)</td></tr>
+        <tr><td>Mold remediation</td><td>$1,500 to $9,000, average $3,500</td><td>Fixr, Aug 2025 (national)</td></tr>
+      </tbody>
+    </table>
+    <p>Every ballpark on this page is a national figure. Your exact price depends on your bathroom, your finishes and what's behind the walls, and comes from a free in-home estimate.</p>
+  </div>
+</section>
+
+<footer>
+  <p>Bath Pal is a free service that connects Southern California homeowners with a licensed local remodeler (CSLB #1105991). Bath Pal does not perform remodeling work. Price ranges are estimates only; your remodeler provides your final price.</p>
+  <p>&copy; 2026 Bath Pal</p>
+</footer>
+
+<div class="preview" id="previewNote" hidden>Preview: nothing entered on this page is sent anywhere.</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Settings ---------- */
+var CONFIG = {
+  LEAD_ENDPOINT: 'https://services.leadconnectorhq.com/hooks/jfcDigX68fpqfA6vHcYK/webhook-trigger/Hknhtmuo60oV6xEGNlOm',                 // GHL inbound webhook, Fulfillment Manager workflow "CaliFirst Bath Check Quiz (Inbound Webhook)". Empty = preview mode, nothing is sent
+  META_PIXEL_ID: '2328665417959904', // dataset "Cali First CRM" on CaliFirst's ad account. Lead fires only for in-area ZIPs
+  BOOKING_URL: 'https://api.leadconnectorhq.com/widget/booking/rXQ0TYWfFv8lLr6n8jcI', // CaliFirst estimate calendar, the same one every CaliFirst form ending uses
+  SOURCE: 'Bath Pal bath check'
+};
+
+// Each ad's hook on top of the page (?ad=6 or ?ad=13)
+var VARIANTS = {
+  '6': { title: "Here's what a bathroom remodel should cost you in 2026", sub: 'Answer 4 quick questions (type of remodel, size, condition and timeline) and get a free report with a realistic price range for your bathroom. It takes under 2 minutes.' },
+  '13': { title: "Here's What a Bathroom Remodel Should Cost You", sub: 'Answer 4 quick questions about your bathroom and get a free report with a 2026 price range for your project. It takes under 2 minutes.' }
+};
+
+// The ZIP codes CaliFirst's bathroom ad sets target (Ad 6's ad set, Dec 21 2026)
+var ZIPS = new Set('90001 90002 90003 90004 90005 90006 90007 90008 90009 90010 90011 90012 90013 90014 90015 90016 90017 90018 90019 90020 90021 90022 90023 90024 90025 90026 90027 90028 90029 90030 90031 90032 90033 90034 90035 90036 90037 90038 90039 90040 90041 90042 90043 90044 90045 90046 90047 90048 90049 90050 90051 90052 90053 90054 90055 90056 90057 90058 90059 90060 90061 90062 90063 90064 90065 90066 90067 90068 90069 90070 90071 90072 90073 90074 90075 90076 90077 90078 90079 90080 90081 90082 90083 90084 90086 90087 90088 90089 90091 90093 90094 90095 90096 90099 90101 90102 90103 90189 90201 90202 90209 90210 90211 90212 90213 90220 90221 90222 90223 90224 90230 90231 90232 90233 90239 90240 90241 90242 90245 90247 90248 90249 90250 90251 90254 90255 90260 90261 90262 90263 90264 90265 90266 90267 90270 90272 90274 90275 90277 90278 90280 90290 90291 90292 90293 90294 90295 90296 90301 90302 90303 90304 90305 90306 90307 90308 90309 90310 90311 90312 90313 90397 90398 90401 90402 90403 90404 90405 90406 90407 90408 90409 90410 90411 90501 90502 90503 90504 90505 90506 90507 90508 90509 90510 90601 90602 90603 90604 90605 90606 90607 90608 90609 90610 90612 90620 90621 90622 90623 90624 90630 90631 90632 90633 90637 90638 90639 90640 90650 90651 90652 90659 90660 90661 90662 90670 90671 90680 90701 90703 90706 90707 90710 90711 90712 90713 90714 90715 90716 90717 90720 90721 90723 90731 90732 90733 90734 90740 90742 90743 90744 90745 90746 90747 90748 90749 90755 90801 90802 90803 90804 90805 90806 90807 90808 90809 90810 90813 90814 90815 90822 90831 90832 90833 90834 90835 90840 90842 90844 90845 90846 90847 90848 90853 90888 90895 90899 91001 91003 91006 91007 91008 91009 91010 91011 91012 91016 91017 91020 91021 91023 91024 91025 91030 91031 91040 91041 91042 91043 91046 91101 91103 91104 91105 91106 91107 91108 91125 91201 91202 91203 91204 91205 91206 91207 91208 91209 91210 91214 91221 91222 91224 91225 91226 91301 91302 91303 91304 91305 91306 91307 91308 91309 91310 91311 91313 91316 91319 91320 91321 91322 91324 91325 91326 91327 91328 91329 91330 91331 91333 91334 91335 91337 91340 91341 91342 91343 91344 91345 91346 91350 91351 91352 91353 91354 91355 91356 91357 91358 91359 91360 91361 91362 91363 91364 91365 91367 91371 91372 91377 91381 91382 91383 91384 91385 91386 91387 91388 91390 91392 91393 91394 91395 91396 91399 91401 91402 91403 91404 91405 91406 91407 91408 91409 91410 91411 91412 91413 91416 91423 91426 91436 91470 91482 91495 91496 91497 91499 91501 91502 91504 91505 91506 91507 91508 91510 91521 91522 91523 91526 91601 91602 91603 91604 91605 91606 91607 91608 91610 91611 91612 91614 91615 91616 91617 91618 91701 91702 91706 91708 91709 91710 91711 91714 91715 91716 91722 91723 91724 91729 91730 91731 91732 91733 91734 91735 91737 91739 91740 91741 91743 91744 91745 91746 91747 91748 91749 91750 91752 91754 91755 91761 91762 91763 91764 91765 91766 91767 91768 91770 91773 91775 91776 91778 91780 91784 91785 91786 91788 91789 91790 91791 91792 91793 91795 91797 91798 91799 91801 91802 91803 91804 91841 91896 91899 92028 92055 92313 92316 92318 92320 92324 92329 92335 92336 92337 92346 92350 92354 92369 92373 92374 92375 92376 92377 92399 92401 92402 92403 92404 92405 92406 92407 92408 92410 92411 92412 92413 92414 92415 92418 92423 92424 92427 92501 92502 92503 92504 92505 92506 92507 92508 92509 92513 92514 92515 92516 92517 92518 92519 92521 92522 92530 92531 92532 92545 92548 92551 92552 92553 92554 92555 92556 92557 92562 92563 92564 92567 92570 92571 92572 92582 92584 92585 92586 92587 92590 92595 92599 92602 92603 92604 92605 92606 92607 92609 92610 92612 92614 92615 92616 92617 92618 92619 92620 92623 92624 92625 92626 92627 92628 92629 92630 92637 92646 92647 92648 92649 92650 92651 92652 92653 92654 92655 92656 92657 92658 92659 92660 92661 92662 92663 92672 92673 92674 92675 92676 92677 92678 92679 92683 92684 92685 92688 92690 92691 92692 92693 92694 92697 92698 92701 92702 92703 92704 92705 92706 92707 92708 92709 92710 92711 92712 92725 92728 92735 92780 92781 92782 92799 92801 92802 92803 92804 92805 92806 92807 92808 92809 92811 92812 92814 92815 92816 92817 92821 92822 92823 92825 92831 92832 92833 92834 92835 92836 92837 92838 92840 92841 92842 92843 92844 92845 92846 92850 92856 92857 92859 92860 92861 92862 92863 92864 92865 92866 92867 92868 92869 92870 92871 92877 92878 92879 92880 92881 92882 92883 92885 92886 92887 92899 93003 93004 93010 93011 93012 93016 93020 93021 93030 93031 93032 93033 93034 93035 93036 93041 93042 93043 93044 93061 93062 93063 93064 93065 93066 93093 93094 93099'.split(' '));
+
+/* ---------- Words ---------- */
+var PARTS = ['Type of remodel', 'Size', 'Condition', 'Timeline'];
+var SIZE_TXT = { small: 'small bathroom', standard: 'standard bathroom', primary: 'primary bathroom', large: 'large primary suite' };
+var AGE_TXT = { u10: 'under 10 years old', '10-20': '10 to 20 years old', '20-30': '20 to 30 years old', '30+': 'over 30 years old' };
+var WHO_TXT = { us: 'you or your spouse', parent: 'an older parent', kids: 'the kids', guests: 'guests' };
+var ADD_TXT = { half: 'half bath', full: 'full bathroom', suite: 'primary suite bathroom' };
+var PAIN_TXT = {
+  step: "it's hard to step over the tub", slip: 'someone slipped or almost fell', mold: 'mold or mildew keeps coming back',
+  leak: "there's a leak, a soft floor or water damage", tile: 'the tile is cracked, stained or dated', cramped: "it's cramped, with no storage",
+  embarrassed: "you're embarrassed when guests use it", line: 'everyone waits for the same bathroom', guestsuse: 'guests have to use your bathroom',
+  growing: 'the family is growing', parentmove: 'a parent may move in', stairs: 'the only full bathroom is up the stairs'
+};
+var PAIN_LABEL = {
+  step: 'Hard to step over the tub', slip: 'Someone slipped or almost fell', mold: 'Mold or mildew keeps coming back', leak: 'Leak, soft floor or water damage',
+  tile: 'Cracked, stained or dated tile', cramped: 'Cramped, no storage', embarrassed: 'Embarrassed when guests use it', line: 'Everyone waits for one bathroom',
+  guestsuse: 'Guests use our bathroom', growing: 'Family is growing', parentmove: 'A parent may move in', stairs: 'Only full bath is upstairs'
+};
+var SINCE_TXT = { 'new': 'You just noticed it.', months: "It's been going on for a few months.", year: "It's been going on for about a year.", years: "It's been going on for years." };
+var WORRY_TXT = { hurt: 'someone getting hurt', water: 'mold or water damage spreading', prices: 'prices going up while you wait', value: "it hurting the home's value" };
+var TIMELINE_TXT = { asap: 'You want it done as soon as possible.', '1-3': 'You want it done in the next 1 to 3 months.', '3-6': 'You want it done in 3 to 6 months.', planning: "You're planning ahead." };
+var PROJECT_LABEL = { walkin: 'Walk-in shower (replace tub or old shower)', full: 'Full bathroom remodel', tub: 'Walk-in tub', addition: 'Add a bathroom', unsure: 'Not sure yet' };
+var TIMELINE_LABEL = { asap: 'As soon as possible', '1-3': 'Next 1 to 3 months', '3-6': '3 to 6 months', planning: 'Just planning ahead' };
+var URGENCY = {
+  high: { label: 'High', head: 'Your bathroom needs attention soon' },
+  moderate: { label: 'Moderate', head: 'Your bathroom is worth a closer look' },
+  low: { label: 'Low', head: "Your bathroom sounds like it's in decent shape" }
+};
+
+/* ---------- State ---------- */
+var $ = function (id) { return document.getElementById(id); };
+var qs = new URLSearchParams(location.search);
+var AD = (qs.get('ad') || '').replace(/\D/g, '');
+var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+var loadedAt = Date.now();
+var S = {}, hist = [], cur = '', curQ = null, sent = false;
+
+function resetAnswers() { S = {}; hist = []; }
+resetAnswers();
+
+if (VARIANTS[AD]) { $('heroTitle').textContent = VARIANTS[AD].title; $('heroSub').textContent = VARIANTS[AD].sub; }
+if (!CONFIG.LEAD_ENDPOINT) $('previewNote').hidden = false;
+
+/* ---------- Helpers ---------- */
+function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+function err(id, msg) { $(id).textContent = msg; $(id).hidden = false; }
+function hideErr(id) { $(id).hidden = true; }
+function cookie(k) { var m = document.cookie.match('(?:^|; )' + k + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+function listWords(arr) { return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1]; }
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function isAddition() { return S.project === 'addition'; }
+function notAddition() { return S.project !== 'addition'; }
+function pains() { return (S.pains || []).filter(function (x) { return x !== 'none'; }); }
+function has(x) { return pains().indexOf(x) >= 0; }
+function hasPains() { return pains().length > 0; }
+function hasFixable() { return ['step', 'slip', 'mold', 'leak', 'tile'].some(has); }
+function gotQuotes() { return S.quotes === 'one' || S.quotes === 'two'; }
+function older() { return S.who === 'parent' || has('parentmove'); }
+function sizeWord() { return SIZE_TXT[S.size] || 'bathroom'; }
+
+/* ---------- Questions (4 parts: type of remodel, size, condition, timeline) ---------- */
+var QUESTIONS = [
+  { id: 'project', part: 0, title: 'What are you thinking about doing?', opts: [
+    { v: 'walkin', t: 'Replace my tub or old shower with a walk-in shower' },
+    { v: 'full', t: 'Remodel the whole bathroom' },
+    { v: 'tub', t: 'Put in a walk-in tub' },
+    { v: 'addition', t: 'Add a new bathroom' },
+    { v: 'unsure', t: 'Not sure yet', s: 'The report covers your options.' } ] },
+  { id: 'who', part: 0, title: function () { return isAddition() ? 'Who is the new bathroom mostly for?' : 'Who uses this bathroom the most?'; }, opts: [
+    { v: 'us', t: 'Me or my spouse' }, { v: 'parent', t: 'An older parent' }, { v: 'kids', t: 'The kids' }, { v: 'guests', t: 'Guests' } ] },
+  { id: 'size', part: 1, when: notAddition, title: 'How big is the bathroom?', opts: [
+    { v: 'small', t: 'Small', s: 'Powder room or small hall bath' },
+    { v: 'standard', t: 'Standard', s: 'About 5 by 8 feet, often a tub and shower combo' },
+    { v: 'primary', t: 'Primary bathroom', s: 'Off the main bedroom' },
+    { v: 'large', t: 'Large primary suite', s: 'Separate shower and tub, or two sinks' } ] },
+  { id: 'addType', part: 1, when: isAddition, title: 'What kind of bathroom do you want to add?', opts: [
+    { v: 'half', t: 'Half bath', s: 'Toilet and sink' },
+    { v: 'full', t: 'Full bath', s: 'With a shower or tub' },
+    { v: 'suite', t: 'Primary suite bathroom', s: 'A bigger bathroom off a bedroom' } ] },
+  { id: 'space', part: 1, when: isAddition, title: 'Where would it go?', opts: [
+    { v: 'inside', t: 'Inside the house', s: 'A closet, laundry room or other space you already have' },
+    { v: 'new', t: 'A new room built onto the house' },
+    { v: 'unsure', t: 'Not sure yet' } ] },
+  { id: 'age', part: 1, when: notAddition, title: 'How old is the bathroom?', sub: 'Since it was last remodeled.', opts: [
+    { v: 'u10', t: 'Under 10 years' }, { v: '10-20', t: '10 to 20 years' }, { v: '20-30', t: '20 to 30 years' },
+    { v: '30+', t: 'Over 30 years' }, { v: 'unsure', t: 'Not sure' } ] },
+  { id: 'pains', part: 2, multi: true, title: function () { return isAddition() ? "What's not working with the bathrooms you have now?" : 'Is any of this going on in that bathroom?'; }, sub: 'Pick all that apply.', opts: [
+    { v: 'step', t: 'Hard to step over the tub', show: notAddition },
+    { v: 'slip', t: 'Someone slipped or almost fell', show: notAddition },
+    { v: 'mold', t: 'Mold or mildew that keeps coming back', show: notAddition },
+    { v: 'leak', t: 'Leaks, a soft floor or water damage', show: notAddition },
+    { v: 'tile', t: 'Cracked, stained or dated tile', show: notAddition },
+    { v: 'cramped', t: 'Cramped, with no storage', show: notAddition },
+    { v: 'embarrassed', t: "I'm embarrassed when guests use it", show: notAddition },
+    { v: 'line', t: 'Everyone waits for the same bathroom', show: isAddition },
+    { v: 'guestsuse', t: 'Guests have to use our bathroom', show: isAddition },
+    { v: 'growing', t: 'The family is growing', show: isAddition },
+    { v: 'parentmove', t: 'A parent may move in', show: isAddition },
+    { v: 'stairs', t: 'The only full bathroom is up the stairs', show: isAddition },
+    { v: 'none', t: 'None of these' } ] },
+  { id: 'since', part: 2, when: function () { return hasPains() && notAddition(); }, title: 'How long has this been going on?', opts: [
+    { v: 'new', t: 'I just noticed it' }, { v: 'months', t: 'A few months' }, { v: 'year', t: 'About a year' }, { v: 'years', t: 'Years' } ] },
+  { id: 'tried', part: 2, when: function () { return notAddition() && hasFixable(); }, title: 'Has anyone tried to fix it?', sub: 'New caulk, a patch, a grab bar, mold cleaner...', opts: [
+    { v: 'no', t: 'No, not yet' }, { v: 'held', t: 'Yes, and it helped' }, { v: 'back', t: 'Yes, but it came back' } ] },
+  { id: 'worry', part: 2, title: 'If nothing changes this year, what worries you most?', opts: [
+    { v: 'hurt', t: 'Someone getting hurt' },
+    { v: 'water', t: 'Mold or water damage spreading', show: notAddition },
+    { v: 'prices', t: 'Prices going up while we wait' },
+    { v: 'value', t: "It hurting the home's value" },
+    { v: 'none', t: "Honestly, I'm not worried" } ] },
+  { id: 'quotes', part: 3, title: 'Have you gotten any quotes yet?', opts: [
+    { v: 'none', t: 'Not yet, this is my first step' }, { v: 'one', t: 'Yes, one' }, { v: 'two', t: 'Yes, two or more' } ] },
+  { id: 'quoteFeel', part: 3, when: gotQuotes, title: function () { return S.quotes === 'one' ? 'How did that quote feel?' : 'How did those quotes feel?'; }, opts: [
+    { v: 'spread', t: 'The prices were all over the place', show: function () { return S.quotes === 'two'; } },
+    { v: 'high', t: 'Higher than I expected' },
+    { v: 'unclear', t: 'Hard to tell what was included' },
+    { v: 'pushy', t: 'The salesperson was pushy' },
+    { v: 'fine', t: 'Fine, no complaints' } ] },
+  { id: 'timeline', part: 3, title: 'When do you want it done?', opts: [
+    { v: 'asap', t: 'As soon as possible' }, { v: '1-3', t: 'In the next 1 to 3 months' },
+    { v: '3-6', t: 'In 3 to 6 months' }, { v: 'planning', t: "I'm just planning ahead" } ] },
+  { id: 'owner', part: 3, title: 'Last one: do you own this home?', opts: [ { v: 'yes', t: 'Yes, I own it' }, { v: 'no', t: 'No, I rent' } ] }
+];
+function qById(id) { for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].id === id) return QUESTIONS[i]; return null; }
+function visibleQs() { return QUESTIONS.filter(function (q) { return !q.when || q.when(); }); }
+function nextQ(id) { var l = visibleQs(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i + 1] || null; return null; }
+function qTitle(q) { return typeof q.title === 'function' ? q.title() : q.title; }
+
+/* ---------- Screens ---------- */
+function go(key, remember, quiet) {
+  if (remember !== false && cur && cur !== key) hist.push(cur);
+  cur = key;
+  paint(!quiet);
+}
+function paint(scroll) {
+  var isQ = cur.indexOf('q:') === 0, secId = isQ ? 's-q' : 's-' + cur;
+  document.querySelectorAll('.step').forEach(function (s) { s.hidden = s.id !== secId; });
+  var q = isQ ? qById(cur.slice(2)) : null;
+  if (q) renderQ(q);
+  var l = visibleQs(), total = l.length + 1, pos = 0;
+  if (q) { for (var i = 0; i < l.length; i++) if (l[i].id === q.id) pos = i; }
+  else if (cur === 'contact') pos = l.length;
+  else pos = total;
+  $('prog').hidden = cur === 'renter';
+  $('bar').style.width = Math.max(5, Math.round(pos / total * 100)) + '%';
+  $('partLabel').textContent = q ? 'Part ' + (q.part + 1) + ' of 4 \u00b7 ' + PARTS[q.part] : (cur === 'contact' ? 'Almost done' : 'Your report');
+  $('backBtn').hidden = ['build', 'report'].indexOf(cur) >= 0 || hist.length === 0;
+  if (scroll) {
+    var top = $('prog').hidden ? $('s-renter').getBoundingClientRect().top : $('prog').getBoundingClientRect().top;
+    window.scrollTo({ top: Math.max(0, top + window.scrollY - 16), behavior: 'smooth' });
+    var h = $(secId).querySelector('h2'); if (h) h.focus({ preventScroll: true });
+  }
+}
+$('backBtn').addEventListener('click', function () { var k = hist.pop(); if (k) { cur = k; paint(true); } });
+$('restart').addEventListener('click', function () { resetAnswers(); cur = ''; go('q:project', false); });
+
+function renderQ(q) {
+  curQ = q;
+  $('qTitle').textContent = qTitle(q);
+  $('qSub').textContent = q.sub || ''; $('qSub').hidden = !q.sub;
+  var box = $('qOpts'); box.innerHTML = ''; box.className = 'opts' + (q.multi ? ' multi' : '');
+  var opts = q.opts.filter(function (o) { return !o.show || o.show(); });
+  var shown = opts.map(function (o) { return o.v; });
+  var sel = q.multi ? (S[q.id] || []).filter(function (v) { return shown.indexOf(v) >= 0; }) : null;
+  if (q.multi) S[q.id] = sel.slice();
+  if (!q.multi && S[q.id] && shown.indexOf(S[q.id]) < 0) delete S[q.id];
+  opts.forEach(function (o) {
+    var b = el('button', 'opt'); b.type = 'button'; b.setAttribute('data-v', o.v);
+    b.appendChild(el('strong', null, o.t));
+    if (o.s) b.appendChild(el('span', null, o.s));
+    if (q.multi) b.setAttribute('aria-pressed', String(sel.indexOf(o.v) >= 0));
+    else if (S[q.id] === o.v) b.classList.add('was');
+    b.addEventListener('click', function () {
+      if (!q.multi) { S[q.id] = o.v; afterQ(q.id); return; }
+      var i = sel.indexOf(o.v);
+      if (i >= 0) sel.splice(i, 1);
+      else if (o.v === 'none') sel = ['none'];
+      else { sel = sel.filter(function (x) { return x !== 'none'; }); sel.push(o.v); }
+      box.querySelectorAll('.opt').forEach(function (e) { e.setAttribute('aria-pressed', String(sel.indexOf(e.getAttribute('data-v')) >= 0)); });
+      S[q.id] = sel.slice();
+      $('qNext').disabled = sel.length === 0;
+    });
+    box.appendChild(b);
+  });
+  $('qNext').hidden = !q.multi;
+  $('qNext').disabled = !(q.multi && sel.length);
+}
+$('qNext').addEventListener('click', function () { if (curQ && curQ.multi && (S[curQ.id] || []).length) afterQ(curQ.id); });
+
+function afterQ(id) {
+  if (id === 'owner' && S.owner === 'no') { go('renter'); return; }
+  var n = nextQ(id);
+  if (n) { go('q:' + n.id); return; }
+  var count = findings().length, pr = price();
+  $('teaser').textContent = 'It has ' + count + (count === 1 ? ' finding' : ' findings') + ' about your bathroom and ' + pr.teaser + '. Enter your details to see it.';
+  go('contact');
+  setTimeout(function () { $('name').focus(); }, 350);
+}
+
+/* ---------- Urgency (our own weights, not a published method) ---------- */
+var AGE_PTS = { u10: 0, '10-20': 1, '20-30': 3, '30+': 4, unsure: 2 };
+var PAIN_PTS = { leak: 4, slip: 4, mold: 3, step: 2, tile: 1 };
+var SINCE_PTS = { 'new': 0, months: 1, year: 2, years: 3 };
+function urgency() {
+  var score = AGE_PTS[S.age] != null ? AGE_PTS[S.age] : 2;
+  pains().forEach(function (x) { score += PAIN_PTS[x] || 0; });
+  if (hasPains()) score += SINCE_PTS[S.since] || 0;
+  if (S.tried === 'back') score += 2;
+  if (S.who === 'parent' && (has('step') || has('slip'))) score += 2;
+  var level = score >= 8 ? 'high' : score >= 4 ? 'moderate' : 'low';
+  var pos = level === 'low' ? 6 + score / 3 * 24 : level === 'moderate' ? 39 + (score - 4) / 3 * 22 : 72 + Math.min(score - 8, 8) / 8 * 23;
+  return { score: score, level: level, pos: pos };
+}
+
+/* ---------- Findings ---------- */
+var CDC = 'U.S. emergency rooms treated about 234,000 people age 15 and older for bathroom injuries in 2008. 81% of those injuries were falls, and the highest injury rates were in or around the tub or shower (CDC).';
+var CDC_AGE = ' Rates climb with age: for people 85 and older, the rate of tub and shower injuries is about 4 times the rate for people 15 to 24.';
+var EPA = "The EPA says mold usually won't grow if wet materials are dried within 24 to 48 hours.";
+
+function findings() {
+  var out = [];
+  var since = hasPains() ? S.since : null;
+  var sinceIn = { months: 'for a few months', year: 'for about a year', years: 'for years' }[since];
+
+  if (isAddition()) {
+    if (older() || S.worry === 'hurt') out.push({ h: 'Where an older parent bathes matters.', p: CDC + CDC_AGE + ' A bathroom on the main floor with a walk-in shower means no stairs and no tub wall to climb over.' });
+    if (has('line') || has('guestsuse') || has('growing') || has('stairs')) out.push({ h: "You've outgrown the bathrooms you have.", p: 'You told us ' + listWords(pains().filter(function (x) { return x !== 'parentmove'; }).map(function (x) { return PAIN_TXT[x]; })) + '. That happens every day until there is another bathroom.' });
+    out.push({ h: 'Where it goes sets most of the price.', p: S.space === 'inside'
+      ? 'Using space you already have is the lower cost way to add a bathroom: Fixr puts a full bathroom at $15,000 to $35,000. How far the plumbing has to run matters most.'
+      : 'Building a new room onto the house costs far more than using space you already have: a new 6 by 8 bathroom averaged $60,645 nationally in 2025 (Cost vs Value), against $15,000 to $35,000 for a full bathroom in existing space (Fixr).' });
+    out.push({ h: 'An addition needs plans and a permit.', p: 'Fixr puts permits for adding a bathroom at about $500 on average. A licensed general contractor pulls the permit and builds to code.' });
+    if (S.worry === 'prices') out.push({ h: "You're worried about prices going up.", p: "The ranges below come from 2025 and 2026 cost guides, so you know where today's prices stand before anyone quotes you." });
+    return out.slice(0, 4);
+  }
+
+  if (has('slip') || has('step') || older() || S.worry === 'hurt') {
+    var h = has('slip') ? 'Someone already slipped. Take that seriously.' : has('step') ? 'That tub wall is a fall risk.' : 'Most bathroom injuries are falls.';
+    var p = CDC + (older() ? CDC_AGE : '') + (has('step') ? ' Getting out of the tub or shower alone accounts for about 1 in 10 of those injuries.' : '');
+    if (S.project === 'walkin' || S.project === 'tub') p += S.project === 'walkin' ? ' A walk-in shower takes the tub wall out of the picture.' : ' A walk-in tub has a door, so nobody climbs over the side.';
+    out.push({ h: h, p: p });
+  }
+  if (has('leak')) out.push({ h: "Water is getting where it shouldn't.", p: (since === 'new' ? 'You just noticed it. ' : sinceIn ? "It's been going on " + sinceIn + '. ' : '') + EPA + " Water under a floor or behind tile can stay wet far longer than that, where you can't see it." });
+  if (has('mold')) out.push({ h: 'Mold that keeps coming back has a cause.', p: 'Cleaning removes what you can see. When it keeps coming back, moisture is usually still getting in, often through worn grout, caulk or the waterproofing behind the tile.' + (has('leak') ? '' : ' ' + EPA) });
+  if (S.tried === 'back') out.push({ h: "The last fix didn't hold.", p: "A problem that comes back after a fix usually means the cause is still there. An in-home estimate looks at what's behind the surface, not just the surface." });
+
+  if (gotQuotes()) {
+    var one = S.quotes === 'one';
+    if (S.quoteFeel === 'spread') out.push({ h: 'Your quotes were far apart.', p: 'The ranges below come from published cost guides, so you can see which quotes are in a normal range for your project.' });
+    else if (S.quoteFeel === 'high') out.push({ h: one ? 'Your quote came in high.' : 'Your quotes came in high.', p: 'The ranges below come from published cost guides, so you can see whether ' + (one ? 'it is' : 'they are') + ' in a normal range for your project.' });
+    else if (S.quoteFeel === 'unclear') out.push({ h: one ? 'Your quote was hard to read.' : 'Your quotes were hard to compare.', p: 'Ask every contractor to list the same items in writing: demolition, waterproofing, tile, fixtures, plumbing, glass and the permit.' });
+    else if (S.quoteFeel === 'pushy') out.push({ h: 'You had a pushy sales visit.', p: 'The in-home estimate through Bath Pal is free and comes with a written price. No obligation, and no pressure to sign that day.' });
+  }
+
+  if (S.age === '20-30' || S.age === '30+') out.push({ h: 'Your bathroom has been working hard for ' + (S.age === '30+' ? 'over 30 years.' : '20 to 30 years.'), p: "The grout, caulk and seals that keep water out of your walls and floor have been doing that job the whole time. An in-home estimate checks what's behind them before you put money into new finishes." });
+  if (has('embarrassed') || has('cramped')) out.push({ h: has('embarrassed') ? "You've been apologizing for it." : "You're working around it every day.", p: 'You told us ' + listWords(['cramped', 'embarrassed', 'tile'].filter(has).map(function (x) { return PAIN_TXT[x]; })) + '. ' + (has('embarrassed') ? 'You use it every day too, not just when guests come over.' : 'A layout that works, with real storage, is usually part of the plan.') });
+  if (S.worry === 'value') out.push({ h: 'A bathroom remodel holds a lot of its value.', p: 'Nationally, a midrange bathroom remodel recoups about 80% of its cost when the home sells (Remodeling magazine, Cost vs Value 2025).' });
+  if (S.worry === 'prices') out.push({ h: "You're worried about prices going up.", p: "The ranges below come from 2025 and 2026 cost guides, so you know where today's prices stand before anyone quotes you." });
+
+  if (!out.length) out.push({ h: 'Good news: nothing sounds urgent.', p: 'Nothing you told us needs fixing right away, so you can plan the project on your own timeline and compare prices without pressure.' });
+  return out.slice(0, 4);
+}
+
+/* ---------- What you told us ---------- */
+function told() {
+  var l = [];
+  if (isAddition()) {
+    l.push('You want to add a ' + (ADD_TXT[S.addType] || 'bathroom') + ({ inside: ' inside the house', 'new': ' as a new room built onto the house' }[S.space] || '') + '.');
+    if (WHO_TXT[S.who]) l.push("It's mostly for " + WHO_TXT[S.who] + '.');
+  } else {
+    var sz = sizeWord();
+    l.push({
+      walkin: 'You want to replace the tub or old shower in your ' + sz + ' with a walk-in shower.',
+      full: 'You want to remodel your whole ' + sz + '.',
+      tub: 'You want a walk-in tub in your ' + sz + '.',
+      unsure: "You're not sure yet what your " + sz + ' needs.'
+    }[S.project] || '');
+    l.push(AGE_TXT[S.age] ? "It's " + AGE_TXT[S.age] + '.' : "You're not sure how old it is.");
+    if (WHO_TXT[S.who]) l.push("It's used most by " + WHO_TXT[S.who] + '.');
+  }
+  if (hasPains()) {
+    l.push(cap((isAddition() ? 'right now, ' : 'you told us ') + listWords(pains().map(function (x) { return PAIN_TXT[x]; }))) + '.');
+    if (SINCE_TXT[S.since]) l.push(SINCE_TXT[S.since]);
+    if (S.tried === 'back') l.push('Someone tried to fix it, and it came back.');
+    else if (S.tried === 'held') l.push('A fix has helped so far.');
+    else if (S.tried === 'no') l.push('Nobody has tried to fix it yet.');
+  } else if (notAddition()) l.push("You haven't noticed any problems yet.");
+  if (WORRY_TXT[S.worry]) l.push('What worries you most: ' + WORRY_TXT[S.worry] + '.');
+  if (S.quotes === 'none') l.push('This is your first step. No quotes yet.');
+  else if (gotQuotes()) {
+    var one = S.quotes === 'one';
+    var feel = { spread: ', and the prices were all over the place', high: one ? ', and it came in higher than you expected' : ', and they came in higher than you expected', unclear: ', but it was hard to tell what was included', pushy: ', and the salesperson was pushy' }[S.quoteFeel] || '';
+    l.push((one ? "You've gotten one quote" : "You've gotten two or more quotes") + feel + '.');
+  }
+  if (TIMELINE_TXT[S.timeline]) l.push(TIMELINE_TXT[S.timeline]);
+  return l.filter(Boolean);
+}
+
+/* ---------- Price: published national figures (table at the bottom of the page) ---------- */
+var REF = {
+  walkAvg: ['Average tub to walk-in shower conversion (Fixr)', '$8,000'],
+  walkCustom: ['Custom curbless walk-in shower, 60 by 60 inches (Fixr)', '$20,000+'],
+  access: ['Whole bathroom made accessible, with a curbless walk-in shower (Cost vs Value)', '$42,183'],
+  remAvg: ['Average bathroom remodel (Fixr)', '$12,000'],
+  remGut: ['Full gut renovation (Fixr)', '$9,000 to $30,000+'],
+  remMid: ['Midrange full update of a 5 by 7 bathroom (Cost vs Value)', '$26,138'],
+  remUp: ['Upscale bathroom, expanded to 100 sq ft (Cost vs Value)', '$81,612'],
+  remPrim: ['Smaller primary bathroom updates (Fixr)', '$7,000 to $30,000'],
+  guest: ['Guest bathroom remodel (Fixr)', '$3,500 to $20,000'],
+  tubAvg: ['Standard walk-in tub, installed (This Old House)', 'about $4,600'],
+  tubFit: ['Remodeling the bathroom to fit it (This Old House)', '$5,000 to $15,000+'],
+  tubFull: ['Walk-in tub with a full bathroom remodel (This Old House)', '$10,000 to $25,000'],
+  addAny: ['Adding a bathroom, any kind (Fixr)', '$10,000 to $35,000'],
+  addInside: ['Full bathroom in space you already have (Fixr)', '$15,000 to $35,000'],
+  addNew: ['New 6 by 8 bathroom built onto the house (Cost vs Value)', '$60,645'],
+  addSuite: ['Primary bath added to a bedroom (Cost vs Value)', '$111,255']
+};
+var FULL = {
+  small: { lo: 3500, hi: 20000, rows: ['guest', 'remMid'] },
+  standard: { lo: 12000, hi: 30000, plus: true, rows: ['remAvg', 'remMid', 'remGut'] },
+  primary: { lo: 26000, hi: 82000, rows: ['remMid', 'remUp', 'remPrim'] },
+  large: { lo: 26000, hi: 82000, rows: ['remMid', 'remUp', 'remPrim'] }
+};
+function rangeText(lo, hi, plus) { return lo === hi ? 'About ' + money(lo) : money(lo) + ' to ' + money(hi) + (plus ? '+' : ''); }
+function price() {
+  var p = S.project, z = FULL[S.size] ? S.size : 'standard', safety = older() || has('slip') || S.worry === 'hurt';
+  if (p === 'walkin') return { title: 'What a walk-in shower costs in 2026', lo: 8000, hi: 20000, plus: true, rows: ['walkAvg', 'walkCustom'].concat(safety ? ['access'] : []),
+    note: 'A bigger shower, more tile, glass and moving the drain push the price toward the high end.', teaser: 'a 2026 price range for your walk-in shower' };
+  if (p === 'full') { var f = FULL[z]; return { title: 'What a full ' + (SIZE_TXT[z] || 'bathroom') + ' remodel costs in 2026', lo: f.lo, hi: f.hi, plus: f.plus, rows: f.rows,
+    note: z === 'primary' || z === 'large' ? 'Moving walls, a separate tub and shower and two sinks push the price toward the high end.' : 'Moving plumbing, custom tile and glass push the price toward the high end.', teaser: 'a 2026 price range for your remodel' }; }
+  if (p === 'tub') return { title: 'What a walk-in tub costs in 2026', lo: 4600, hi: 20000, plus: true, rows: ['tubAvg', 'tubFit', 'tubFull'],
+    note: "Jets, heated seats, a quick-drain and changes to the bathroom to fit the tub push the price toward the high end.", teaser: 'a 2026 price range for your walk-in tub' };
+  if (p === 'addition') {
+    var t = S.addType, sp = S.space;
+    if (t === 'suite') return { title: 'What a primary suite bathroom addition costs', lo: 60645, hi: 111255, rows: ['addNew', 'addSuite'], note: 'Size, finishes and how the new room ties into the house set the price.', teaser: 'a price range for your new bathroom' };
+    if (t === 'half') return { title: 'What adding a half bath costs', lo: 10000, hi: 35000, rows: ['addAny', 'addInside'], note: 'Using space you already have, close to existing plumbing, keeps it toward the low end.', teaser: 'a price range for your new bathroom' };
+    if (sp === 'inside') return { title: 'What adding a full bathroom costs', lo: 15000, hi: 35000, rows: ['addInside', 'addNew'], note: 'How far the plumbing has to run matters most.', teaser: 'a price range for your new bathroom' };
+    if (sp === 'new') return { title: 'What a new bathroom built onto the house costs', lo: 60645, hi: 60645, single: true, rows: ['addNew', 'addInside'], note: "That's the national average for a new 6 by 8 bathroom built onto a house. Using space you already have costs less.", teaser: 'the price of building a new bathroom onto your house' };
+    return { title: 'What adding a full bathroom costs', lo: 15000, hi: 60645, rows: ['addInside', 'addNew'], note: 'Using space you already have is the low end. Building a new room onto the house is the high end.', teaser: 'a price range for your new bathroom' };
+  }
+  var fz = FULL[z];
+  return { title: 'What your options cost in 2026', lo: 4600, hi: fz.hi, plus: true, options: [
+      ['Walk-in shower in place of your tub', rangeText(8000, 20000, true)],
+      ['Full remodel of your ' + (SIZE_TXT[z] || 'bathroom'), rangeText(fz.lo, fz.hi, fz.plus)],
+      ['Walk-in tub, installed', rangeText(4600, 20000, true)] ],
+    rows: [], note: 'An in-home visit is the fastest way to know which one your bathroom needs.', teaser: 'a 2026 price range for each option' };
+}
+function estText(pr) {
+  if (pr.options) return pr.options.map(function (o) { return o[0] + ': ' + o[1]; }).join('; ');
+  return rangeText(pr.lo, pr.hi, pr.plus);
+}
+
+/* ---------- Meta pixel (not on localhost) ---------- */
+if (CONFIG.META_PIXEL_ID && !LOCAL) {
+  !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', CONFIG.META_PIXEL_ID);
+  window.fbq('track', 'PageView');
+}
+
+/* ---------- Lead ---------- */
+function summaryFor(pr, u) {
+  var head = isAddition()
+    ? 'Bath Check quiz: add a ' + (ADD_TXT[S.addType] || 'bathroom') + ({ inside: ' inside the house', 'new': ' as a new room', unsure: ', location not decided' }[S.space] || '') + '.'
+    : 'Bath Check quiz: ' + (PROJECT_LABEL[S.project] || '') + ', ' + sizeWord() + ', ' + (AGE_TXT[S.age] || 'age not sure') + '. Urgency ' + URGENCY[u.level].label + ' (' + u.score + ' points).';
+  return head + '\n' + told().join('\n') + '\nPrice shown: ' + estText(pr) + '.';
+}
+function buildLead(name, digits, street, zip) {
+  var parts = name.split(' '), first = cap(parts[0]), last = parts.slice(1).map(cap).join(' ');
+  var u = urgency(), pr = price(), finds = findings(), fbclid = qs.get('fbclid') || '';
+  var inArea = ZIPS.has(zip);
+  var need = (PROJECT_LABEL[S.project] || '') + (isAddition() ? ' (' + (ADD_TXT[S.addType] || '') + ')' : ', ' + sizeWord()) + '. ' +
+    (hasPains() ? 'Problems: ' + pains().map(function (x) { return PAIN_LABEL[x]; }).join(', ') + '. ' : 'No problems reported. ') +
+    (isAddition() ? '' : 'Urgency: ' + URGENCY[u.level].label + '. ') + 'Timeline: ' + (TIMELINE_LABEL[S.timeline] || '') + '.';
+  return {
+    first_name: first, last_name: last, full_name: first + ' ' + last, phone: '+1' + digits, email: '',
+    address: street, zip_code: zip, state: 'CA', country: 'US', homeowner: 'Yes',
+    project_type: PROJECT_LABEL[S.project] || '', bathroom_size: isAddition() ? (ADD_TXT[S.addType] || '') : sizeWord(),
+    bathroom_age: AGE_TXT[S.age] || (isAddition() ? '' : 'not sure'), addition_location: isAddition() ? (S.space || '') : '',
+    who_uses: WHO_TXT[S.who] || '', problems: pains().map(function (x) { return PAIN_LABEL[x]; }).join(', '),
+    problems_since: hasPains() ? (S.since || '') : '', tried_to_fix: S.tried || '', biggest_worry: WORRY_TXT[S.worry] || 'not worried',
+    quotes: S.quotes || '', quote_feel: gotQuotes() ? (S.quoteFeel || '') : '', timeline: TIMELINE_LABEL[S.timeline] || '',
+    urgency_level: isAddition() ? '' : URGENCY[u.level].label, urgency_score: isAddition() ? '' : String(u.score),
+    findings: finds.map(function (f) { return f.h; }).join(' | '),
+    estimate_low: pr.lo, estimate_high: pr.hi, estimate_text: estText(pr),
+    bath_need: need, quiz_report: summaryFor(pr, u) + '\nService area: ' + (inArea ? 'in area' : 'OUT OF AREA (ZIP not in the 769 service ZIPs)') + '. Ad: ' + (AD || 'none') + '.',
+    in_area: inArea ? 'Yes' : 'No', source: CONFIG.SOURCE + (AD ? ' (Ad ' + AD + ')' : ''), ad: AD,
+    page_url: location.href.split('?')[0], referrer: document.referrer,
+    utm_source: qs.get('utm_source') || '', utm_medium: qs.get('utm_medium') || '', utm_campaign: qs.get('utm_campaign') || '',
+    utm_content: qs.get('utm_content') || '', utm_term: qs.get('utm_term') || '',
+    fbclid: fbclid, fbc: cookie('_fbc') || (fbclid ? 'fb.1.' + loadedAt + '.' + fbclid : ''), fbp: cookie('_fbp'),
+    lead_event_id: 'bc-' + loadedAt.toString(36) + '-' + Math.random().toString(36).slice(2, 8),
+    submitted_at: new Date().toISOString(),
+    test: /^claude test/i.test(name) || qs.get('test') === '1' ? 'Yes' : 'No'
+  };
+}
+function sendLead(lead) {
+  if (!CONFIG.LEAD_ENDPOINT) { console.info('[Bath check] preview mode, lead not sent:', lead); return; }
+  fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true })
+    .catch(function () {
+      // the endpoint refused a cross-site JSON request: send it again as a plain form post
+      var body = new URLSearchParams();
+      Object.keys(lead).forEach(function (k) { body.append(k, lead[k] == null ? '' : String(lead[k])); });
+      return fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', mode: 'no-cors', body: body, keepalive: true });
+    })
+    .catch(function (e) { console.warn('Lead not sent', e); });
+}
+
+$('phone').addEventListener('input', function (e) {
+  var d = e.target.value.replace(/\D/g, '').replace(/^1/, '').slice(0, 10), o = d;
+  if (d.length > 6) o = '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6);
+  else if (d.length > 3) o = '(' + d.slice(0, 3) + ') ' + d.slice(3);
+  else if (d.length) o = '(' + d;
+  e.target.value = o;
+});
+$('zip').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5); });
+
+$('contactForm').addEventListener('submit', function (e) {
+  e.preventDefault(); hideErr('contactErr');
+  var name = $('name').value.trim().replace(/\s+/g, ' ');
+  var digits = $('phone').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+  var street = $('street').value.trim().replace(/\s+/g, ' ');
+  var zip = $('zip').value.replace(/\D/g, '');
+  if (name.split(' ').length < 2) { err('contactErr', 'Enter your first and last name.'); return; }
+  if (digits.length !== 10 || /^[01]/.test(digits)) { err('contactErr', 'Enter a 10 digit mobile number.'); return; }
+  if (street.length < 5 || !/\d/.test(street)) { err('contactErr', 'Enter the street address of the home, with the house number.'); return; }
+  if (zip.length !== 5) { err('contactErr', 'Enter your 5 digit ZIP code.'); return; }
+  S.street = street; S.zip = zip;
+  var lead = buildLead(name, digits, street, zip);
+  var bot = $('website').value !== '' || Date.now() - loadedAt < 2500;
+  if (!bot && !sent) {
+    sent = true;
+    sendLead(lead);
+    if (window.fbq && lead.test !== 'Yes') {
+      window.fbq('init', CONFIG.META_PIXEL_ID, { ph: '1' + digits, fn: lead.first_name.toLowerCase(), ln: lead.last_name.toLowerCase(), zp: zip, st: 'ca', country: 'us' });
+      if (lead.in_area === 'Yes') window.fbq('track', 'Lead', { content_name: 'Bath check' }, { eventID: lead.lead_event_id });
+      else window.fbq('trackCustom', 'OutOfAreaLead', { content_name: 'Bath check' });
+    }
+  }
+  runBuild(function () { renderReport(); go('report', false); });
+});
+
+/* ---------- Building the report ---------- */
+function runBuild(done) {
+  var n = pains().length;
+  var lines = isAddition()
+    ? ['Checking what you told us about the bathrooms you have', 'Comparing where the new bathroom would go', 'Pricing it with published 2025 and 2026 cost guides']
+    : ['Checking the age and condition you reported', n ? 'Weighing the ' + n + ' problem' + (n > 1 ? 's' : '') + ' you told us about' : 'Checking for problems you might not see yet', 'Pricing your project with published 2025 and 2026 cost guides'];
+  var ul = $('buildList'); ul.innerHTML = '';
+  go('build');
+  lines.forEach(function (t, i) {
+    var li = el('li', null, t); ul.appendChild(li);
+    setTimeout(function () { li.classList.add('on'); }, 150 + i * 650);
+  });
+  setTimeout(done, 150 + lines.length * 650 + 350);
+}
+
+/* ---------- Report ---------- */
+function renderReport() {
+  var u = urgency(), finds = findings(), pr = price();
+  $('rAddr').textContent = [S.street, S.zip].filter(Boolean).join(', ');
+
+  $('rRisk').hidden = isAddition();
+  $('rLvl').className = 'lvl lvl-' + u.level;
+  $('rLevel').textContent = URGENCY[u.level].label;
+  $('rMark').style.left = u.pos + '%';
+  $('rHead').textContent = URGENCY[u.level].head;
+
+  var tl = $('rTold'); tl.innerHTML = '';
+  told().forEach(function (t) { tl.appendChild(el('li', null, t)); });
+
+  var fd = $('rFind'); fd.innerHTML = '';
+  finds.forEach(function (f) { var p = el('p', 'find'); p.appendChild(el('b', null, f.h)); p.appendChild(document.createTextNode(f.p)); fd.appendChild(p); });
+
+  $('rPriceTitle').textContent = pr.title;
+  var box = $('rPrice'); box.innerHTML = '';
+  var ref = $('rRef'); ref.innerHTML = '';
+  if (pr.options) {
+    pr.options.forEach(function (o) { var d = el('div'); d.appendChild(el('span', null, o[0])); d.appendChild(el('b', null, o[1])); ref.appendChild(d); });
+  } else {
+    box.appendChild(el('p', 'price-big', rangeText(pr.lo, pr.hi, pr.plus)));
+    pr.rows.forEach(function (k) { var d = el('div'); d.appendChild(el('span', null, REF[k][0])); d.appendChild(el('b', null, REF[k][1])); ref.appendChild(d); });
+  }
+  $('rNote').textContent = pr.note;
+  $('rFine').textContent = 'National figures from published 2025 and 2026 cost guides (sources at the bottom of this page). They include materials and labor. ' + (isAddition() ? '' : 'Repairs to hidden water damage found once the old shower or tub comes out are extra. ') + 'Your exact price comes from a free in-home estimate.';
+
+  $('rWait').hidden = !(has('leak') || has('mold') || S.tried === 'back');
+
+  var next = $('rNext'); next.innerHTML = '';
+  if (!ZIPS.has(S.zip)) {
+    next.appendChild(el('h3', null, 'Outside our service area'));
+    next.appendChild(el('p', 'small', 'Your ZIP code is outside the area our partner contractor serves right now: Los Angeles, Orange County, the Inland Empire and Ventura County. You can still use this report to compare the quotes you get.'));
+    return;
+  }
+  next.appendChild(el('h3', null, isAddition() ? 'Get the exact price for your new bathroom' : u.level === 'high' ? 'Get your exact price before it gets worse' : u.level === 'moderate' ? 'Get a straight answer on your bathroom' : "Want your exact price? It's free"));
+  var ol = el('ol');
+  ['Pick a time for your free in-home estimate.', 'A licensed general contractor (CSLB #1105991) comes out, measures and goes over what you want.', 'You get a written price. No obligation.']
+    .forEach(function (t) { ol.appendChild(el('li', null, t)); });
+  next.appendChild(ol);
+  var btn = el('a', 'btn', 'Book my free in-home estimate'); btn.href = CONFIG.BOOKING_URL; btn.target = '_blank'; btn.rel = 'noopener';
+  next.appendChild(btn);
+  next.appendChild(el('p', 'small', 'Rather talk first? A specialist will call you shortly to go over your report.'));
+}
+
+/* ---------- Start ---------- */
+go('q:project', false, true);
+})();
+</script>
+</body>
+</html>
