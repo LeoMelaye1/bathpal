@@ -154,6 +154,12 @@ fbq('track', 'PageView');
   }
   .important { background: #fff7e6; border: 1px solid #f3d48c; font-weight: 700; font-size: 16px; }
   .cta-wrap { margin-top: 16px; }
+  .book { margin-top: 26px; scroll-margin-top: 12px; }
+  .book h3 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; }
+  .book p { margin: 0; font-size: 16px; }
+  .book iframe { display: block; width: calc(100% + 28px); height: 900px; border: 0; margin: 12px -14px 6px; }
+  .book .cal-help { font-size: 14px; color: var(--muted); text-align: center; }
+  .book .cal-help a { color: var(--green-dark); font-weight: 700; }
 
   .fine { font-size: 12px; color: #7a848c; text-align: center; margin-top: 26px; line-height: 1.5; }
   [hidden] { display: none !important; }
@@ -235,6 +241,7 @@ fbq('track', 'PageView');
         <div class="gauge-labels"><span>Low</span><span>High</span></div>
         <div class="risk" id="riskLabel">High Risk</div>
         <div class="risk-sub">Roof Condition Assessment</div>
+        <div class="cta-wrap" id="bookJump" hidden><a class="btn" href="#book" style="display:block">Book My Free Roof Inspection</a></div>
       </div>
 
       <div class="box msg">
@@ -248,14 +255,19 @@ fbq('track', 'PageView');
       </div>
 
       <div id="nextInArea">
+        <div class="book" id="book">
+          <h3>Book Your Free Roof Inspection</h3>
+          <p>Pick the day and time that works best for you. We already filled in what you told us, so just check it and add your city.</p>
+          <iframe id="bookFrame" title="Pick a time for your free roof inspection" scrolling="no"></iframe>
+          <p class="cal-help">Calendar not loading? <a id="bookBtn" href="#" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+        </div>
         <div class="box msg">
-          <h3>What Happens Next</h3>
+          <h3>Rather Set It Up by Text?</h3>
           <ul class="steps-next">
             <li><span class="n">1</span><span>You'll receive a text from CaliFirst Remodel within the next few minutes.</span></li>
             <li><span class="n">2</span><span>Reply to that text to confirm you'd like your FREE at-home roof inspection.</span></li>
             <li><span class="n">3</span><span>We'll schedule your visit at a time that works for you.</span></li>
           </ul>
-          <div class="cta-wrap"><a class="btn" id="bookBtn" href="#" target="_blank" rel="noopener" style="display:block">📅 Or Pick a Time for Your Free Inspection</a></div>
         </div>
         <div class="box important">Important: Check your phone for a text from CaliFirst Remodel and reply to confirm.</div>
       </div>
@@ -577,6 +589,24 @@ fbq('track', 'PageView');
     });
   }
 
+  // ── Book on the page ────────────────────────────────────────────────
+  // CaliFirst's own booking calendar. It asks the page for the homeowner's details, so nobody types
+  // them twice: they go to it as a message, never in a web address. GHL's script keeps it full height;
+  // it answers the same question with the page's address, so our answer goes a moment later.
+  function openCalendar(details) {
+    var frame = $('bookFrame'), origin = new URL(BOOKING_URL).origin;
+    window.addEventListener('message', function (e) {
+      if (e.source !== frame.contentWindow || e.origin !== origin || !Array.isArray(e.data) || e.data[0] !== 'fetch-query-params') return;
+      setTimeout(function () {
+        frame.contentWindow.postMessage(['query-params', Object.assign(params(), details), location.href, document.referrer], origin);
+      }, 50);
+    });
+    frame.src = BOOKING_URL;
+    var js = document.createElement('script');
+    js.src = 'https://link.msgsndr.com/js/form_embed.js';
+    document.body.appendChild(js);
+  }
+
   var submitted = false;
   function submit() {
     if (submitted) return;
@@ -659,6 +689,8 @@ fbq('track', 'PageView');
       $('flagsBox').hidden = false;
     }
     $('bookBtn').href = BOOKING_URL;
+    if (inArea) openCalendar({ first_name: first, last_name: last, phone: e164(c.phone), email: c.email, address: c.address, state: 'California', postal_code: c.zip, country: 'US' });
+    $('bookJump').hidden = !inArea;
     $('nextInArea').hidden = !inArea;
     $('nextOutArea').hidden = inArea;
 
