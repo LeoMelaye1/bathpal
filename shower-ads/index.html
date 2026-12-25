@@ -9,17 +9,16 @@
 <script>document.documentElement.className = 'wait'; // the page shows once the ads are in it, so nothing jumps</script>
 <script>
 /* ======================================================================
-   CLIENT BLOCK: everything on this page that belongs to one client.
-   For the next client: copy this folder, change this block and put their
-   pictures in img/. Nothing below this block has the client's name in it.
+   ADS BLOCK: everything on this page that belongs to one set of ads.
+   For the next set: copy this folder, change this block and put the
+   pictures in img/.
    Links: ?ad=ID or ?ad=Ad 8B opens one ad, #ad-8b jumps to it, no ?ad shows all.
    ====================================================================== */
 var CLIENT = {
-  name: 'All County One Day Bath',
   liveSince: 'December 24, 2026',
   page: 'Bath Pal',          // the Facebook page the ads run on
   button: 'Get Quote',       // drawn in every ad, not clickable
-  pricePage: 'https://bath-pal.com/shower-cost/',
+  pricePage: 'https://bath-pal.com/shower-cost/', // only used by an ad that opens the price page
 
   // The live ads, in the order they show.
   // older = an earlier number and ID of the same ad, so links with those open it too
@@ -32,9 +31,9 @@ var CLIENT = {
       headline: "Free Walk-In Shower Estimate",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
-        "⏰ A cracked tile or a slow leak doesn't wait for a convenient time. It just gets worse.\n\nBook your free estimate with All County One Day Bath before January 31st and get a real price for your new shower.\nIt can be done in as little as one day, and it's backed by a lifetime warranty.\n\nNo cost. No obligation. Get moving on it 👇",
-        "🛁 Every free estimate from All County One Day Bath includes:\n\n✅ A real price for your shower, not a guess\n✅ Your choice of wall colors and patterns\n✅ Options like a low step-in, built-in seating and grab bars\n✅ A real project timeline, with installation in as little as one day\n✅ Lifetime warranty\n\nNo cost. No obligation. 👇",
-        "📍 All County One Day Bath has over 20 years of experience remodeling bathrooms, and is booking new showers across South Jersey and Eastern Pennsylvania.\nEvery one starts with a free, no-obligation estimate: a real price for your shower (not a guess), backed by a lifetime warranty.\n\nRegistered NJ contractor, #13VH11632300. Get your free estimate today 👇",
+        "⏰ A cracked tile or a slow leak doesn't wait for a convenient time. It just gets worse.\n\nBook your free estimate before January 31st and get a real price for your new shower.\nIt can be done in as little as one day, and it's backed by a lifetime warranty.\n\nNo cost. No obligation. Get moving on it 👇",
+        "🛁 Every free estimate includes:\n\n✅ A real price for your shower, not a guess\n✅ Your choice of wall colors and patterns\n✅ Options like a low step-in, built-in seating and grab bars\n✅ A real project timeline, with installation in as little as one day\n✅ Lifetime warranty\n\nNo cost. No obligation. 👇",
+        "📍 Our local bath company has over 20 years of experience remodeling bathrooms, and is booking new showers across South Jersey and Eastern Pennsylvania.\nEvery one starts with a free, no-obligation estimate: a real price for your shower (not a guess), backed by a lifetime warranty.\n\nRegistered NJ contractor, #13VH11632300. Get your free estimate today 👇",
         "🚫 Most estimates are guesses with room to grow.\n\n✅ Ours give you a real price, backed by a lifetime warranty.\nFree. No obligation. 👇"
       ] },
     { n: "2", title: "What makes a great bathroom (video)", id: "120248954825020645", older: [], opens: "form",
@@ -43,9 +42,9 @@ var CLIENT = {
       headline: "Free Walk-In Shower Estimate",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
-        "⏰ A cracked tile or a slow leak doesn't wait for a convenient time. It just gets worse.\n\nBook your free estimate with All County One Day Bath before January 31st and get a real price for your new shower.\nIt can be done in as little as one day, and it's backed by a lifetime warranty.\n\nNo cost. No obligation. Get moving on it 👇",
-        "🛁 Every free estimate from All County One Day Bath includes:\n\n✅ A real price for your shower, not a guess\n✅ Your choice of wall colors and patterns\n✅ Options like a low step-in, built-in seating and grab bars\n✅ A real project timeline, with installation in as little as one day\n✅ Lifetime warranty\n\nNo cost. No obligation. 👇",
-        "📍 All County One Day Bath has over 20 years of experience remodeling bathrooms, and is booking new showers across South Jersey and Eastern Pennsylvania.\nEvery one starts with a free, no-obligation estimate: a real price for your shower (not a guess), backed by a lifetime warranty.\n\nRegistered NJ contractor, #13VH11632300. Get your free estimate today 👇",
+        "⏰ A cracked tile or a slow leak doesn't wait for a convenient time. It just gets worse.\n\nBook your free estimate before January 31st and get a real price for your new shower.\nIt can be done in as little as one day, and it's backed by a lifetime warranty.\n\nNo cost. No obligation. Get moving on it 👇",
+        "🛁 Every free estimate includes:\n\n✅ A real price for your shower, not a guess\n✅ Your choice of wall colors and patterns\n✅ Options like a low step-in, built-in seating and grab bars\n✅ A real project timeline, with installation in as little as one day\n✅ Lifetime warranty\n\nNo cost. No obligation. 👇",
+        "📍 Our local bath company has over 20 years of experience remodeling bathrooms, and is booking new showers across South Jersey and Eastern Pennsylvania.\nEvery one starts with a free, no-obligation estimate: a real price for your shower (not a guess), backed by a lifetime warranty.\n\nRegistered NJ contractor, #13VH11632300. Get your free estimate today 👇",
         "🚫 Most estimates are guesses with room to grow.\n\n✅ Ours give you a real price, backed by a lifetime warranty.\nFree. No obligation. 👇"
       ] },
     { n: "3", title: "Just finished, Bethlehem (video)", id: "120248954825480645", older: [], opens: "form",
@@ -54,8 +53,8 @@ var CLIENT = {
       headline: "Free Walk-In Shower Estimate",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
-        "There used to be a tub right here.\n\nNow there's a walk-in shower with a low curb entry and a built-in bench. Same footprint. Completely different bathroom.\n\nHere's what you can get with All County One Day Bath:\n✅ Old tub and surround removed\n✅ Low-curb walk-in shower, with a built-in seat if you want one\n✅ Non-porous walls that are easy to clean, in the color and pattern you pick\n✅ Installed in as little as one day\n✅ Lifetime warranty\n\nBook your free in-home consultation before January 31st.\n\nServing Bethlehem, Easton, Stroudsburg, Doylestown, Levittown, Bensalem, Princeton, Cherry Hill, Vineland and Atlantic City. Tap \"Get Quote.\"",
-        "Tub out, walk-in shower in:\n\n• Old tub and surround removed\n• Walk-in shower with a low curb entry\n• Built-in bench if you want one\n• Non-porous walls that are easy to clean\n• Installed in as little as one day, by certified installers\n• Lifetime warranty\n\nIf that's the shower you want, book your free in-home consultation before January 31st.\n\nAll County One Day Bath. One honest price. Tap \"Get Quote.\""
+        "There used to be a tub right here.\n\nNow there's a walk-in shower with a low curb entry and a built-in bench. Same footprint. Completely different bathroom.\n\nHere's what you can get:\n✅ Old tub and surround removed\n✅ Low-curb walk-in shower, with a built-in seat if you want one\n✅ Non-porous walls that are easy to clean, in the color and pattern you pick\n✅ Installed in as little as one day\n✅ Lifetime warranty\n\nBook your free in-home consultation before January 31st.\n\nServing Bethlehem, Easton, Stroudsburg, Doylestown, Levittown, Bensalem, Princeton, Cherry Hill, Vineland and Atlantic City. Tap \"Get Quote.\"",
+        "Tub out, walk-in shower in:\n\n• Old tub and surround removed\n• Walk-in shower with a low curb entry\n• Built-in bench if you want one\n• Non-porous walls that are easy to clean\n• Installed in as little as one day, by certified installers\n• Lifetime warranty\n\nIf that's the shower you want, book your free in-home consultation before January 31st.\n\nOne local bath company, one honest price. Tap \"Get Quote.\""
       ] },
     { n: "4", title: "The bathroom we saved, Bensalem (video)", id: "120248954825970645", older: [], opens: "form",
       video: "https://files.leadconnectorhq.com/file/6b2de53f64d9377c05508860/ad-4.mp4",
@@ -63,9 +62,9 @@ var CLIENT = {
       headline: "Free Walk-In Shower Estimate",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
-        "Mold behind the walls. Rotted framing underneath. A tub that hadn't been usable in years.\n\nThat's what one family found when they finally called about their bathroom, the one they'd been meaning to get to \"eventually\" for longer than they'd like to admit.\n\nSound familiar?\n\nMaybe your bathroom isn't hiding mold. Maybe it's just dated. The same tile since the kids were in elementary school. A tub you privately stopped using because it never felt worth the hassle. A space that doesn't match the rest of the home you've spent thirty years building.\n\nYou've spent decades putting everyone else first. The college funds. The mortgage. The vacations built around someone else's school schedule. Now the house is quiet, it's paid for, and there's nothing left to save for except the life you actually want to be living in it.\n\nHere's what we can do for your bathroom, in as little as one day:\n\nThe old tub comes out. A new walk-in shower goes in, with a low step-in and non-porous walls that are easy to clean, in the color and pattern you pick. Built-in seating and grab bars if you want them. All of it backed by a lifetime warranty.\n\nNot a patch job. Not \"good enough for now.\" A shower that looks the way the rest of your home already looks, the way it should have looked years ago.\n\nIf your bathroom has been on the someday list for a few years too many, we'd like to sit down with you and show you exactly what someday could look like. No pressure, no obligation. Book your free in-home estimate before January 31st.\n\nTap \"Get Quote\" to pick your time.",
-        "Mold behind the walls. Rotted framing no one could see. A bathroom that had quietly become unusable.\n\nThat's what was behind the walls of a bathroom that looked, from the outside, like it just needed new tile.\n\nWe're guessing your bathroom isn't hiding mold. But it's probably hiding something else: the fact that you haven't had a single free weekend to deal with it.\n\nBetween the job, the kids' schedules, and the two weeks a year you actually get to travel, \"renovate the bathroom\" keeps losing to everything else that's actually on fire. And the one time you did get a contractor out for a quote, you never heard back. Or the timeline they gave you had \"6 to 8 weeks\" written next to it, which might as well have been never.\n\nAll County One Day Bath takes out the old tub and puts in your new walk-in shower in as little as one day. You pick the color, the pattern and the extras, like built-in seating and grab bars.\n\nThat's made for exactly the problem you have: no time to manage a project, no patience for a contractor who ghosts you, no interest in living out of a hallway bathroom for two months.\n\nIf your bathroom's been sitting on next quarter's to-do list for longer than you'd like to admit, let's put it on this quarter's instead. Book your free in-home estimate before January 31st.\n\nTap \"Get Quote.\" We'll work around your schedule, not the other way around.",
-        "Mold behind the walls. Rotted framing underneath. A bathroom that had become unusable, and more importantly, unsafe.\n\nThe tub had become a hazard well before it became an eyesore.\n\nIf you've started thinking about a walk-in shower for yourself, or for a parent who's moved in or is planning to, you've probably also run into the other problem: most of what's out there looks like it belongs in a hospital, not a home. A shower that solves the safety problem and creates a new one, because now the bathroom looks like a downgrade.\n\nThat's not what we build.\n\nYou get a walk-in shower with a low step-in, no tub wall to climb over and a slip-resistant floor. Built-in seating and grab bars if you want them. You pick the color and the pattern, so it's easier to use and still beautiful enough that no one would guess safety was the reason it exists. It can be installed in as little as one day, and it's backed by a lifetime warranty.\n\nSafe and beautiful were never supposed to be a trade-off. We just don't think most contractors have figured that out yet.\n\nIf you're planning ahead, for yourself, for a parent, for the next chapter of the house you're in, we'd like to show you what that actually looks like before you need it, not after. Book your free in-home estimate before January 31st.\n\nTap \"Get Quote\" to pick your time."
+        "Mold behind the walls. Rotted framing underneath. A tub that hadn't been usable in years.\n\nThat's what one family found when they finally called about their bathroom, the one they'd been meaning to get to \"eventually\" for longer than they'd like to admit.\n\nSound familiar?\n\nMaybe your bathroom isn't hiding mold. Maybe it's just dated. The same tile since the kids were in elementary school. A tub you privately stopped using because it never felt worth the hassle. A space that doesn't match the rest of the home you've spent thirty years building.\n\nYou've spent decades putting everyone else first. The college funds. The mortgage. The vacations built around someone else's school schedule. Now the house is quiet, it's paid for, and there's nothing left to save for except the life you actually want to be living in it.\n\nHere's what our local bath company can do for your bathroom, in as little as one day:\n\nThe old tub comes out. A new walk-in shower goes in, with a low step-in and non-porous walls that are easy to clean, in the color and pattern you pick. Built-in seating and grab bars if you want them. All of it backed by a lifetime warranty.\n\nNot a patch job. Not \"good enough for now.\" A shower that looks the way the rest of your home already looks, the way it should have looked years ago.\n\nIf your bathroom has been on the someday list for a few years too many, let's get someone out to show you exactly what someday could look like. No pressure, no obligation. Book your free in-home estimate before January 31st.\n\nTap \"Get Quote\" to pick your time.",
+        "Mold behind the walls. Rotted framing no one could see. A bathroom that had quietly become unusable.\n\nThat's what was behind the walls of a bathroom that looked, from the outside, like it just needed new tile.\n\nWe're guessing your bathroom isn't hiding mold. But it's probably hiding something else: the fact that you haven't had a single free weekend to deal with it.\n\nBetween the job, the kids' schedules, and the two weeks a year you actually get to travel, \"renovate the bathroom\" keeps losing to everything else that's actually on fire. And the one time you did get a contractor out for a quote, you never heard back. Or the timeline they gave you had \"6 to 8 weeks\" written next to it, which might as well have been never.\n\nOur local bath company takes out the old tub and puts in your new walk-in shower in as little as one day. You pick the color, the pattern and the extras, like built-in seating and grab bars.\n\nThat's made for exactly the problem you have: no time to manage a project, no patience for a contractor who ghosts you, no interest in living out of a hallway bathroom for two months.\n\nIf your bathroom's been sitting on next quarter's to-do list for longer than you'd like to admit, let's put it on this quarter's instead. Book your free in-home estimate before January 31st.\n\nTap \"Get Quote.\" We'll work around your schedule, not the other way around.",
+        "Mold behind the walls. Rotted framing underneath. A bathroom that had become unusable, and more importantly, unsafe.\n\nThe tub had become a hazard well before it became an eyesore.\n\nIf you've started thinking about a walk-in shower for yourself, or for a parent who's moved in or is planning to, you've probably also run into the other problem: most of what's out there looks like it belongs in a hospital, not a home. A shower that solves the safety problem and creates a new one, because now the bathroom looks like a downgrade.\n\nThat's not what you get here.\n\nYou get a walk-in shower with a low step-in, no tub wall to climb over and a slip-resistant floor. Built-in seating and grab bars if you want them. You pick the color and the pattern, so it's easier to use and still beautiful enough that no one would guess safety was the reason it exists. It can be installed in as little as one day, and it's backed by a lifetime warranty.\n\nSafe and beautiful were never supposed to be a trade-off. We just don't think most contractors have figured that out yet.\n\nIf you're planning ahead, for yourself, for a parent, for the next chapter of the house you're in, we'd like to show you what that actually looks like before you need it, not after. Book your free in-home estimate before January 31st.\n\nTap \"Get Quote\" to pick your time."
       ] },
     { n: "5", title: "Interview, Princeton (video)", id: "120248954831450645", older: [], opens: "form",
       video: "https://files.leadconnectorhq.com/file/6b2de54239728eea048aac63/ad-5.mp4",
@@ -73,9 +72,9 @@ var CLIENT = {
       headline: "Free Walk-In Shower Estimate",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
-        "⏰ A cracked tile or a slow leak doesn't wait for a convenient time. It just gets worse.\n\nBook your free estimate with All County One Day Bath before January 31st and get a real price for your new shower.\nIt can be done in as little as one day, and it's backed by a lifetime warranty.\n\nNo cost. No obligation. Get moving on it 👇",
-        "🛁 Every free estimate from All County One Day Bath includes:\n\n✅ A real price for your shower, not a guess\n✅ Your choice of wall colors and patterns\n✅ Options like a low step-in, built-in seating and grab bars\n✅ A real project timeline, with installation in as little as one day\n✅ Lifetime warranty\n\nNo cost. No obligation. 👇",
-        "📍 All County One Day Bath has over 20 years of experience remodeling bathrooms, and is booking new showers across South Jersey and Eastern Pennsylvania.\nEvery one starts with a free, no-obligation estimate: a real price for your shower (not a guess), backed by a lifetime warranty.\n\nRegistered NJ contractor, #13VH11632300. Get your free estimate today 👇",
+        "⏰ A cracked tile or a slow leak doesn't wait for a convenient time. It just gets worse.\n\nBook your free estimate before January 31st and get a real price for your new shower.\nIt can be done in as little as one day, and it's backed by a lifetime warranty.\n\nNo cost. No obligation. Get moving on it 👇",
+        "🛁 Every free estimate includes:\n\n✅ A real price for your shower, not a guess\n✅ Your choice of wall colors and patterns\n✅ Options like a low step-in, built-in seating and grab bars\n✅ A real project timeline, with installation in as little as one day\n✅ Lifetime warranty\n\nNo cost. No obligation. 👇",
+        "📍 Our local bath company has over 20 years of experience remodeling bathrooms, and is booking new showers across South Jersey and Eastern Pennsylvania.\nEvery one starts with a free, no-obligation estimate: a real price for your shower (not a guess), backed by a lifetime warranty.\n\nRegistered NJ contractor, #13VH11632300. Get your free estimate today 👇",
         "🚫 Most estimates are guesses with room to grow.\n\n✅ Ours give you a real price, backed by a lifetime warranty.\nFree. No obligation. 👇"
       ] },
     { n: "6", title: "Walk-in shower, Atlantic City (video)", id: "120248954831970645", older: [], opens: "form",
@@ -84,50 +83,50 @@ var CLIENT = {
       headline: "Free Walk-In Shower Estimate",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
-        "Tub out. Walk-in shower in. 🛁➡️🚿\n\nThe old tub and dated vintage tile are gone. In their place is a modern walk-in shower.\n\nWhat you can get with All County One Day Bath:\n✅ Low, easy step-in\n✅ Built-in seating and grab bars\n✅ Non-porous walls that are easy to clean\n✅ Your choice of colors and patterns\n✅ Installed in as little as one day, with a lifetime warranty\n\nWant a walk-in shower too? Tap \"Get Quote\" and book your free estimate before January 31st.",
-        "Stepping over a tub wall gets harder every year.\n\nThis homeowner now has a walk-in shower that's easy to walk into at any age. It looks good too.\n\nAll County One Day Bath puts in walk-in showers with a low step-in, a slip-resistant floor, and built-in seating and grab bars if you want them. It can be done in as little as one day.\n\nClick below to see if your home qualifies, and book your free estimate before January 31st.",
-        "Still putting up with an old tub you never use?\n\nHere's what our clients get:\n• A walk-in shower designed around your space\n• A low step-in, with no tub wall to climb over\n• Non-porous walls that are easy to clean, in the color and pattern you pick\n• Installation in as little as one day\n• A lifetime warranty\n\nClick below for your free quote, and book before January 31st."
+        "Tub out. Walk-in shower in. 🛁➡️🚿\n\nThe old tub and dated vintage tile are gone. In their place is a modern walk-in shower.\n\nWhat you can get:\n✅ Low, easy step-in\n✅ Built-in seating and grab bars\n✅ Non-porous walls that are easy to clean\n✅ Your choice of colors and patterns\n✅ Installed in as little as one day, with a lifetime warranty\n\nWant a walk-in shower too? Tap \"Get Quote\" and book your free estimate before January 31st.",
+        "Stepping over a tub wall gets harder every year.\n\nThis homeowner now has a walk-in shower that's easy to walk into at any age. It looks good too.\n\nOur local bath company puts in walk-in showers with a low step-in, a slip-resistant floor, and built-in seating and grab bars if you want them. It can be done in as little as one day.\n\nClick below to see if your home qualifies, and book your free estimate before January 31st.",
+        "Still putting up with an old tub you never use?\n\nHere's what you can get:\n• A walk-in shower designed around your space\n• A low step-in, with no tub wall to climb over\n• Non-porous walls that are easy to clean, in the color and pattern you pick\n• Installation in as little as one day\n• A lifetime warranty\n\nClick below for your free quote, and book before January 31st."
       ] },
-    { n: "7", title: "Bathroom cost calculator (video)", id: "120248954832600645", older: [], opens: "page",
+    { n: "7", title: "Bathroom cost calculator (video)", id: "120248969605060645", older: ["120248954832600645"], opens: "form",
       video: "https://files.leadconnectorhq.com/file/6b2de54239728eea048aac58/ad-7.mp4",
       picture: "img/ad-7.webp", w: 720, h: 1280,
       headline: "How Much Should a New Bathroom Cost?",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
-        "Wondering how much a new bathroom really costs? It's the most common question we get at All County One Day Bath! Stop guessing and find out for sure. Click the link below to see your price range in under 90 seconds.",
-        "Dreaming of a bathroom remodel but unsure about the budget? We make it easy to get the answers you need. Click the link below and see your price range from All County One Day Bath in just 90 seconds. Let's build your dream bathroom!",
+        "Wondering how much a new bathroom really costs? It's the most common question we get! Stop guessing and find out for sure. Click below to see your price range in under 90 seconds.",
+        "Dreaming of a bathroom remodel but unsure about the budget? We make it easy to get the answers you need. Click below and see your price range in just 90 seconds. Let's build your dream bathroom!",
         "Curious about the cost of a new bathroom?\nSee your price range in under 90 seconds and finally know!",
-        "Get your bathroom price range in under 90 seconds!\nTired of guessing how much your dream bath will cost?\nFind out for sure. Click the link to get started!",
+        "Get your bathroom price range in under 90 seconds!\nTired of guessing how much your dream bath will cost?\nFind out for sure. Click below to get started!",
         "Bathroom renovation on your mind?\nHow much will it REALLY cost?\nWe get asked this every day!\nSee your price range in under 90 seconds and stop guessing!"
       ] },
-    { n: "8B", title: "Walk-in shower price (video)", id: "120248965105340645", older: ["8", "120248954826730645"], opens: "page",
+    { n: "8B", title: "Walk-in shower price (video)", id: "120248969614120645", older: ["8", "120248954826730645", "120248965105340645"], opens: "form",
       video: "https://files.leadconnectorhq.com/file/6b2de5430d9ed86d4b11967a/ad-8b.mp4",
       picture: "img/ad-8b.webp", w: 720, h: 1280,
       headline: "This is How Much a New Walk-In Shower Should Cost You in 2027",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
         "This is How Much a New Walk-In Shower Should Cost You in 2027",
-        "Want a walk-in shower but can't find a contractor you trust? Or worried it will cost too much?\n\nA great shower at a fair price comes down to one thing: who you hire.\n\nSee your price range, then book a free estimate from All County One Day Bath if you like it. It takes less than 3 minutes.",
-        "Here's what a walk-in shower should cost you in 2027 👇\n\nMost homeowners have no idea what a fair price is until three contractors hand them three completely different numbers.\n\nSo we made it simple. Answer a few quick questions and see your price range.\n\n✅ Real 2027 pricing\n✅ No obligation\n✅ All County One Day Bath starts at $8,731\n\nRegistered New Jersey contractor · NJ #13VH11632300\n\nTap \"Get Quote\" to see your price 👇"
+        "Want a walk-in shower but can't find a contractor you trust? Or worried it will cost too much?\n\nA great shower at a fair price comes down to one thing: who you hire.\n\nSee your price range, then book a free in-home estimate if you like it. It takes less than 3 minutes.",
+        "Here's what a walk-in shower should cost you in 2027 👇\n\nMost homeowners have no idea what a fair price is until three contractors hand them three completely different numbers.\n\nSo we made it simple. Answer a few quick questions and see your price range.\n\n✅ Real 2027 pricing\n✅ No obligation\n✅ Prices start at $8,731\n\nRegistered New Jersey contractor · NJ #13VH11632300\n\nTap \"Get Quote\" to see your price 👇"
       ] },
-    { n: "9", title: "Walk-in shower cost calculator (picture)", id: "120248954862160645", older: [], opens: "page",
+    { n: "9", title: "Walk-in shower cost calculator (picture)", id: "120248969615060645", older: ["120248954862160645"], opens: "form",
       picture: "img/ad-9.webp", w: 900, h: 900,
       headline: "Free Walk-in Shower Cost Calculator 👉",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
         "New Jersey & Pennsylvania Homeowners:\nIf you've been thinking about upgrading to a safer, easier-to-access walk-in shower, the first question is usually: \"What does something like this cost?\"\n\nBecause every bathroom is different, we built a quick 90-second Walk-In Shower Cost Calculator so you can see your estimated price range before talking to anyone.\n\nIt's quick, pressure-free, and gives you a realistic range for your shower.\nTap below to check your estimate.",
-        "New Jersey & Pennsylvania Homeowners:\nIf stepping over a tall tub or into an old shower is becoming unsafe, a walk-in shower can make a huge difference. But before scheduling anything, most homeowners simply want to know what the remodel would cost.\n\nOur Walk-In Shower Cost Calculator gives you an estimated price range based on your bathroom and what matters most to you.\nQuick, and designed for people looking for clarity, not pressure.\n\nTap below to get your estimate.",
+        "New Jersey & Pennsylvania Homeowners:\nIf stepping over a tall tub or into an old shower is becoming unsafe, a walk-in shower can make a huge difference. But before scheduling anything, most homeowners simply want to know what the remodel would cost.\n\nOur Walk-In Shower Cost Calculator gives you an estimated price range for the kind of shower you want.\nQuick, and designed for people looking for clarity, not pressure.\n\nTap below to get your estimate.",
         "New Jersey & Pennsylvania Homeowners:\nWalk-in shower remodel pricing can vary a lot depending on your bathroom layout, materials, and safety features. Instead of guessing, you can use our Cost Calculator to get an estimated price range.\n\nWhether you're replacing an old shower, updating a tub to a walk-in, or making the bathroom safer for aging family members, this tool gives you real numbers in about 90 seconds, no appointment needed.\n\nTap below to see your price range."
       ] },
-    { n: "10", title: "Bathroom cost calculator (picture)", id: "120248954829550645", older: [], opens: "page",
+    { n: "10", title: "Bathroom cost calculator (picture)", id: "120248969616460645", older: ["120248954829550645"], opens: "form",
       picture: "img/ad-10.webp", w: 900, h: 900,
       headline: "Free Bathroom Cost Calculator 👉",
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
-        "Are you a homeowner looking to get a bathroom remodel done?\n\nGet your personalized cost estimate in under 2 minutes. Just answer a few quick questions about your tub or shower and see a realistic price range for your bathroom remodel.",
-        "Bathroom remodel on a tight schedule? 🚿\nGet your personalized cost estimate in under 2 minutes! Answer a few quick questions and see a realistic price range right away. Save time, start renovating today!",
-        "Bathroom remodel on a budget? 🚿\nGet your personalized cost estimate in under 2 minutes! Answer a few quick questions and see a price range for your project. No guessing, just realistic prices to fit your needs.",
-        "Bathroom Remodel on Your Mind? 🚿\nGet a personalized cost estimate in under 2 minutes! Answer a few easy questions and see a realistic price range. No hassle! Start your bathroom transformation today!",
+        "Are you a homeowner looking to get a bathroom remodel done?\n\nGet your cost estimate in under 2 minutes. Just answer a few quick questions about your tub or shower and see a realistic price range for your bathroom remodel.",
+        "Bathroom remodel on a tight schedule? 🚿\nGet your cost estimate in under 2 minutes! Answer a few quick questions and see a realistic price range right away. Save time, start renovating today!",
+        "Bathroom remodel on a budget? 🚿\nGet your cost estimate in under 2 minutes! Answer a few quick questions and see a price range for your project. No guessing, just realistic prices to fit your needs.",
+        "Bathroom Remodel on Your Mind? 🚿\nGet a quick cost estimate in under 2 minutes! Answer a few easy questions and see a realistic price range. No hassle! Start your bathroom transformation today!",
         "Time-pressed homeowners, we've got you covered! 💡\nGet a quick estimate for your bathroom remodel in under 2 minutes. Just answer a few easy questions and see a realistic price range. Save time & start planning today!"
       ] },
     { n: "11B", title: "Bathroom cost 2027 (picture)", id: "120248965105780645", older: ["11", "120248954830110645"], opens: "form",
@@ -143,7 +142,7 @@ var CLIENT = {
       line: "Registered New Jersey contractor · NJ #13VH11632300",
       texts: [
         "This is How Much a New Walk-In Shower Should Cost You in 2027",
-        "Want a walk-in shower but can't find a contractor you trust? Or worried it will cost too much?\n\nA great shower at a fair price comes down to one thing: who you hire.\n\nRequest a free estimate from All County One Day Bath. It takes less than 3 minutes.",
+        "Want a walk-in shower but can't find a contractor you trust? Or worried it will cost too much?\n\nA great shower at a fair price comes down to one thing: who you hire.\n\nRequest a free estimate from our local bath company. It takes less than 3 minutes.",
         "Here's what a walk-in shower should cost you in 2027 👇\n\nMost homeowners have no idea what a fair price is until three contractors hand them three completely different numbers.\n\nSo we made it simple. Answer a few quick questions and we'll get you a real price for your shower.\n\n✅ Real 2027 pricing\n✅ No obligation\n✅ Prices start at $8,731\n\nRegistered New Jersey contractor · NJ #13VH11632300\n\nTap \"Get Quote\" to get your price 👇"
       ] },
     { n: "13B", title: "Tub to walk-in shower cost 2027 (video)", id: "120248965148860645", older: ["13", "120248965148800645"], opens: "form",
@@ -179,7 +178,7 @@ var CLIENT = {
       ] }
   ]
 };
-/* ===================== END OF THE CLIENT BLOCK ===================== */
+/* ===================== END OF THE ADS BLOCK ===================== */
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,7 +292,7 @@ button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #9db8
 </main>
 
 <footer class="foot">
-  <p>These ads run on Facebook and Instagram for <span id="who"></span>, from the <span id="page"></span> page.</p>
+  <p>These ads run on Facebook and Instagram, from the <span id="page"></span> page.</p>
   <p>&copy; <span id="yr">2026</span> Bath Pal</p>
 </footer>
 
@@ -418,8 +417,7 @@ if (hit) {
   $('line').textContent = asked ? "This link didn't name one ad, so here are all " + COUNT + '.' : 'Live since ' + CLIENT.liveSince; $('line').hidden = false;
   ADS.forEach(function (ad) { $('list').appendChild(draw(ad)); });
 }
-document.title = 'Live ads for ' + CLIENT.name + ' | Bath Pal';
-$('who').textContent = CLIENT.name; $('page').textContent = CLIENT.page; $('yr').textContent = new Date().getFullYear();
+$('page').textContent = CLIENT.page; $('yr').textContent = new Date().getFullYear();
 document.documentElement.className = '';
 fitAll(); toAnchor();
 window.addEventListener('hashchange', toAnchor);
