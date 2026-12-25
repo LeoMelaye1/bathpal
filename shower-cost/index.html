@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What Should a New Walk-In Shower Cost in 2026? | Bath Pal</title>
+<title>What Should a New Walk-In Shower Cost in 2027? | Bath Pal</title>
 <meta name="description" content="Answer 7 quick questions about your tub or shower and see your price range.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/img/bathpal-mark.png">
@@ -140,7 +140,7 @@ footer a{color:inherit}
 <header class="hdr"><div class="in"><img class="mark" src="/img/bathpal-mark.png" alt=""><img class="word" src="/img/bathpal-wordmark.png" alt="Bath Pal"></div></header>
 
 <section class="hero">
-  <h1 id="heroTitle">Here's what a new walk-in shower should cost you in 2026</h1>
+  <h1 id="heroTitle">Here's what a new walk-in shower should cost you in 2027</h1>
   <p id="heroSub">Answer 7 quick questions to see your range.</p>
 </section>
 
@@ -306,7 +306,7 @@ var CONFIG = {
 };
 var NJ_REGISTRATION = 'NJ\u00a0#13VH11632300';
 var SOURCE = 'Bath Pal shower cost';
-var YEAR = Math.max(2026, new Date().getFullYear()); // the year in the headline turns over by itself on January 1
+var YEAR = Math.max(2027, new Date().getFullYear()); // the year in the headline: 2027 from launch on, then it turns over by itself
 
 // The headline follows the ad: ?v=bath is the bathroom version, anything else is the walk-in shower version
 var VERSIONS = {
@@ -336,7 +336,7 @@ var locked = false, leadSent = false, bookingSent = false;
 $('heroTitle').textContent = VERSIONS[VERSION].title;
 $('heroSub').textContent = VERSIONS[VERSION].sub;
 document.title = (VERSION === 'bath' ? 'What Should a Bathroom Remodel Cost in ' : 'What Should a New Walk-In Shower Cost in ') + YEAR + '? | Bath Pal';
-$('yr').textContent = YEAR;
+$('yr').textContent = new Date().getFullYear();
 if (BOOK) document.title = 'Pick a Time for Your Free In-Home Estimate | Bath Pal';
 ['otherBath', 'rBath', 'srcBath'].forEach(function (id) { $(id).hidden = VERSION !== 'bath'; });
 document.querySelectorAll('.reg').forEach(function (e) {
