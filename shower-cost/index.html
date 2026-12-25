@@ -3,10 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What Should a New Walk-In Shower Cost in 2027? | Bath Pal</title>
-<meta name="description" content="Answer 7 quick questions about your tub or shower and see your price range.">
+<title>What Should a New Shower or Bathroom Cost in 2027? | Bath Pal</title>
+<meta name="description" content="Answer 3 quick questions and see your price range.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/img/bathpal-mark.png">
+<script>document.documentElement.className = 'wait'; // the page shows once the quiz is in it, so nothing jumps</script>
+<script>
+/* ======================================================================
+   CLIENT BLOCK: everything on this page that belongs to one client.
+   For the next client: copy this folder, change this block and put their
+   pictures in img/. Nothing below this block has the client's name in it.
+   The questions and the national prices below are the same for every client.
+   ====================================================================== */
+var CLIENT = {
+
+  /* --- Who they are --- */
+  name: 'All County One Day Bath',
+  privacyUrl: 'https://www.allcountyonedaybath.com/privacy-policy',
+  startPrice: 8731,        // where they start for tubs and showers
+  startPriceDate: 'Dec 2026',
+  registrations: [         // no number yet = that state stays off the page
+    { state: 'New Jersey', number: 'NJ\u00a0#13VH11632300' },
+    { state: 'Pennsylvania', number: '' }   // as the state writes it
+  ],
+
+  /* --- Where the leads go --- */
+  leadWebhook: 'https://services.leadconnectorhq.com/hooks/jfcDigX68fpqfA6vHcYK/webhook-trigger/u6ZJvshQWapeQFNSPKlU',       // gets event "lead". Empty = preview, nothing is sent
+  bookingWebhook: 'https://services.leadconnectorhq.com/hooks/jfcDigX68fpqfA6vHcYK/webhook-trigger/Q1TXX4QXbrsMl8GoKrjw',    // gets event "booking". It has its own address so a time picked seconds after the lead is never skipped
+  pixelId: '2716336938830230',          // empty = no pixel. The Lead event fires only for leads that are sent
+  source: 'Bath Pal shower cost',      // the name of this page in the lead details
+  leadIdPrefix: 'AC',                  // lead ids look like AC-GG3QFD
+
+  /* --- Where they work --- */
+  // The same 319 ZIP codes the ads target: 187 in New Jersey, 132 in Pennsylvania
+  zips: '08001 08002 08003 08004 08007 08009 08010 08011 08012 08014 08015 08016 08018 08019 08020 08021 08022 08023 08025 08026 08027 08028 08029 08030 08031 08032 08033 08034 08035 08036 08037 08038 08039 08041 08042 08043 08045 08046 08048 08049 08051 08052 08053 08054 08055 08056 08057 08059 08060 08061 08062 08063 08064 08065 08066 08067 08068 08069 08070 08071 08072 08073 08074 08075 08077 08078 08079 08080 08081 08083 08084 08085 08086 08088 08089 08090 08091 08093 08094 08095 08096 08097 08098 08099 08106 08107 08108 08109 08110 08201 08202 08203 08204 08205 08210 08212 08213 08214 08215 08217 08218 08219 08220 08221 08223 08224 08225 08226 08230 08231 08232 08234 08240 08241 08242 08243 08244 08245 08246 08247 08248 08250 08251 08252 08260 08270 08302 08310 08311 08312 08313 08314 08315 08316 08317 08318 08319 08320 08321 08322 08323 08324 08326 08327 08328 08329 08330 08332 08340 08341 08342 08343 08344 08345 08346 08348 08349 08350 08352 08353 08360 08361 08362 08401 08402 08403 08406 08505 08511 08512 08515 08518 08520 08525 08534 08540 08541 08542 08543 08544 08550 08554 08561 08562 08640 08641 08691 18001 18002 18003 18011 18013 18014 18015 18016 18017 18018 18020 18025 18034 18035 18036 18037 18038 18039 18040 18042 18043 18044 18045 18052 18055 18058 18063 18064 18067 18072 18077 18081 18083 18085 18086 18088 18091 18301 18302 18320 18321 18322 18327 18335 18343 18344 18346 18351 18352 18353 18354 18355 18356 18360 18370 18372 18466 18610 18901 18902 18910 18911 18912 18913 18914 18916 18917 18920 18921 18922 18923 18925 18926 18927 18928 18929 18930 18931 18932 18933 18934 18935 18938 18940 18942 18943 18944 18946 18947 18949 18950 18951 18953 18954 18955 18956 18960 18962 18963 18966 18968 18970 18972 18974 18976 18977 18980 18981 18991 19007 19020 19021 19030 19047 19053 19054 19055 19056 19057 19058 19067 19076 19078 19079 19083 19085 19087 19094 19403 19406 19422 19446',
+  stateByZip: { '08': 'NJ', '18': 'PA', '19': 'PA' },   // first 2 digits of the ZIP code
+
+  /* --- Days and times people can ask for. Monday to Saturday --- */
+  closedDays: ['12-25', '01-01'],
+  visitTimes: [
+    { name: 'Morning', hours: '9 to 12', send: 'Morning, 9 AM to 12 PM', say: 'in the morning (9 AM to 12 PM)' },
+    { name: 'Afternoon', hours: '12 to 4', send: 'Afternoon, 12 to 4 PM', say: 'in the afternoon (12 to 4 PM)' },
+    { name: 'Evening', hours: '4 to 7', send: 'Evening, 4 to 7 PM', say: 'in the evening (4 to 7 PM)' }
+  ],
+
+  /* --- The proof under the quiz. An empty list hides that part --- */
+  // Their own jobs, from their own website. Before and after pictures go first, with wide: true.
+  // The rest are finished jobs. They go two by two under their own small heading
+  photos: [
+    { src: 'img/before-after.webp', w: 900, h: 707, wide: true,
+      alt: 'Before: a small bathroom with plaid wallpaper and a slate floor. After: the same bathroom with a walk-in shower, marble look walls and a grab bar.',
+      text: 'The same bathroom. Now it has a walk-in shower with marble look walls and a grab bar.' },
+    { src: 'img/shower-seat.webp', w: 900, h: 1200, alt: 'Finished walk-in shower with a fold-down wood seat, a grab bar and marble look walls', text: 'Walk-in shower with a fold-down seat' },
+    { src: 'img/shower-glass-door.webp', w: 900, h: 1200, alt: 'Finished walk-in shower with a sliding glass door, gold hardware and marble look walls', text: 'Walk-in shower with a glass door' },
+    { src: 'img/tub-white-walls.webp', w: 900, h: 1200, alt: 'New white tub with white walls, black shelves and a grab bar', text: 'New tub with new walls around it' },
+    { src: 'img/shower-tile-look.webp', w: 900, h: 1200, alt: 'Finished walk-in shower with gray tile look walls, a grab bar and a seat folded up against the wall', text: 'Tile look walls and a grab bar' }
+  ],
+  whatTheyDo: [
+    { name: 'Tub to shower', text: 'Your old tub comes out and a walk-in shower goes in.' },
+    { name: 'New walk-in showers', text: 'Custom fit to the space you have now.' },
+    { name: 'New tubs and walls', text: 'You pick the color and pattern of the walls.' },
+    { name: 'Seats and grab bars', text: 'Add a seat, grab bars or a handheld shower head.' }
+  ],
+  // Only what their own website says
+  whyThem: [
+    'Done in as little as one day',
+    'Lifetime warranty',
+    'Non-porous walls that are easy to clean',
+    'A low step-in and a slip-resistant floor',
+    'Over 20 years of experience and certified installers',
+    'A free quote with no obligation'
+  ],
+  // Exact words from a review on their own website, under 15 words, first name and last initial. Add as many as you like
+  reviews: [
+    { text: '...the finished product was absolutely beautiful and done in only one day.', by: 'Verna L.' }
+  ]
+};
+/* ===================== END OF THE CLIENT BLOCK ===================== */
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,14 +89,20 @@
   --blue:#2463eb; --blue-d:#1d4ed8; --navy:#14284b; --ink:#1b2a41; --muted:#5d6b80;
   --line:#dfe6ef; --bg:#f5f8fc; --soft:#eef4ff; --orange:#ff7a1a; --orange-d:#ec6a0b; --red:#c62828;
 }
+/* takes the same space as Outfit until Outfit is there, so no line moves */
+@font-face{font-family:'Outfit Wait';font-weight:100 500;src:local('Arial'),local('ArialMT'),local('Roboto');size-adjust:98.7%}
+@font-face{font-family:'Outfit Wait';font-weight:600 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold');size-adjust:95.5%}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--navy)}
-body{margin:0;font-family:'Outfit',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Outfit','Outfit Wait',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 button,input{font:inherit;color:inherit}
 a{color:var(--blue-d)}
 ::placeholder{color:#8593a6;opacity:1}
 [hidden]{display:none!important}
+.wait{background:#fff}
+.wait body{visibility:hidden;animation:show 0s 2s forwards}
+@keyframes show{to{visibility:visible}}
 .nw{white-space:nowrap}
 
 .hdr{background:#fff;border-bottom:1px solid var(--line)}
@@ -47,9 +127,7 @@ a{color:var(--blue-d)}
 .sub{margin:6px 0 0;font-size:16px;color:var(--muted)}
 .opts{display:grid;gap:9px;margin-top:16px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;text-align:left;padding:11px 15px;border:2px solid var(--line);border-radius:9px;background:#fff;cursor:pointer;font-size:17px;font-weight:500;line-height:1.3;touch-action:manipulation}
-.opt.was,.opt[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
-.multi .opt::before{content:"";flex:none;width:20px;height:20px;border:2px solid #b9c6d6;border-radius:4px;background:#fff}
-.multi .opt[aria-pressed=true]::before{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff}
+.opt.was{border-color:var(--blue);background:var(--soft)}
 @media (hover:hover){.opt:hover,.pickbtn:hover{border-color:#9db8ee}}
 .opt:focus-visible,.pickbtn:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid #9db8ee;outline-offset:1px}
 
@@ -62,6 +140,7 @@ a{color:var(--blue-d)}
 .e{display:none;color:var(--red);font-size:14.5px;margin:5px 0 0}
 .bad .e{display:block}
 .two{display:grid;gap:0 12px}
+.near{grid-template-columns:1.5fr 1fr}
 .agree{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
 .agree input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
 .fine{font-size:14px;color:var(--muted);margin:0 0 12px;line-height:1.45}
@@ -75,14 +154,10 @@ a{color:var(--blue-d)}
 .for{margin:6px 0 0;font-size:16px;color:var(--muted)}
 .price{margin:7px 0 0;font-size:clamp(33px,8vw,46px);font-weight:800;line-height:1.12;letter-spacing:-.01em}
 .note{margin:6px 0 0;font-size:16px}
+.note,.start,.big,.away p,.photos figcaption,.does dd{text-wrap:pretty}
 .start{margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:17px}
 .start b{font-weight:700}
-.move h3{margin:22px 0 2px;font-size:18px;font-weight:700}
-.move .rows div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
-.move .rows b{white-space:nowrap;font-weight:600}
-.move ul{margin:6px 0 0;padding-left:20px;font-size:16px}
-.move li{margin:5px 0}
-.move .fine{margin:14px 0 0}
+.where{margin:12px 0 0}
 
 .pick{margin-top:24px;padding-top:22px;border-top:3px solid var(--blue-d)}
 .pick.alone{margin-top:0;padding-top:0;border-top:0}
@@ -100,20 +175,46 @@ a{color:var(--blue-d)}
 .away p{margin:8px 0 0;font-size:16px}
 .big{font-size:17px;margin:10px 0 0}
 
+.proof{padding:4px 14px 36px}
+.proof .in{max-width:612px;margin:0 auto}
+.proof section{margin:0 0 34px}
+.proof h2{margin:0;font-size:clamp(22px,4vw,27px);line-height:1.2;font-weight:700;letter-spacing:-.005em}
+.proof .sub{margin:4px 0 0}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;margin-top:14px}
+.photos figure{margin:0}
+.photos .wide,.photos h3{grid-column:1/-1}
+.photos h3{margin:6px 0 -4px;font-size:18px;line-height:1.3;font-weight:600}
+.photos img{width:100%;height:auto;background:#e4eaf0}
+.photos figcaption{margin:7px 0 0;font-size:15px;line-height:1.35}
+.does{margin:10px 0 0}
+.does div{padding:11px 0;border-bottom:1px solid var(--line)}
+.does dt{font-size:17px;font-weight:600}
+.does dd{margin:1px 0 0;font-size:16px;color:var(--muted)}
+.why{margin:10px 0 0;padding-left:21px;font-size:17px}
+.why li{margin:7px 0}
+.said{margin:12px 0 0}
+.said p{margin:0;font-size:19px;line-height:1.4;text-wrap:balance}
+.said footer{all:unset;display:block;margin:5px 0 0;font-size:15px;color:var(--muted)}
+.proof .btn{margin-top:0}
+
 .info{padding:6px 14px 34px}
 .info .in{max-width:612px;margin:0 auto}
 .info h3{margin:0;font-size:19px}
 .info table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14.5px}
 .info th,.info td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .info p{margin:12px 0 0;font-size:14.5px;color:var(--muted)}
-footer{background:var(--navy);box-shadow:0 2px 0 var(--navy);color:rgba(255,255,255,.78);padding:24px 20px 40px;font-size:14px}
-footer .in{max-width:612px;margin:0 auto}
-footer p{margin:0 0 8px}
-footer a{color:inherit}
+.foot{background:var(--navy);box-shadow:0 2px 0 var(--navy);color:rgba(255,255,255,.78);padding:24px 20px 40px;font-size:14px}
+.foot .in{max-width:612px;margin:0 auto}
+.foot p{margin:0 0 8px}
+.foot a{color:inherit}
 .preview{position:fixed;left:0;right:0;bottom:0;background:#FFF4CC;color:#5A4500;font-size:13px;text-align:center;padding:7px 12px;z-index:9}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 
-@media (min-width:561px){.two{grid-template-columns:1fr 1fr}}
+@media (min-width:561px){
+  .two:not(.near){grid-template-columns:1fr 1fr}
+  .does div{display:grid;grid-template-columns:190px 1fr;gap:0 16px;align-items:baseline}
+  .does dd{margin:0}
+}
 @media (max-width:560px){
   .hdr .in{height:46px;padding:0 16px}
   .hdr .mark{width:26px}
@@ -140,12 +241,12 @@ footer a{color:inherit}
 <header class="hdr"><div class="in"><img class="mark" src="/img/bathpal-mark.png" alt=""><img class="word" src="/img/bathpal-wordmark.png" alt="Bath Pal"></div></header>
 
 <section class="hero">
-  <h1 id="heroTitle">Here's what a new walk-in shower should cost you in 2027</h1>
-  <p id="heroSub">Answer 7 quick questions to see your range.</p>
+  <h1 id="heroTitle">Here's what a new shower or bathroom should cost you in 2027</h1>
+  <p id="heroSub">Answer 3 quick questions to see your price range.</p>
 </section>
 
 <main class="tool">
-  <div class="card">
+  <div class="card" id="card">
     <div class="prog" id="prog">
       <p id="progLabel"></p>
       <div class="track" aria-hidden="true"><div id="bar"></div></div>
@@ -153,29 +254,31 @@ footer a{color:inherit}
 
     <section class="step" id="s-q">
       <h2 id="qTitle" tabindex="-1"></h2>
-      <p class="sub" id="qSub" hidden></p>
       <div class="opts" id="qOpts"></div>
-      <button class="btn" type="button" id="qNext" hidden disabled>Continue</button>
     </section>
 
     <section class="step" id="s-other" hidden>
       <h2 tabindex="-1">Thanks for checking</h2>
-      <p class="big" id="otherBath" hidden>Pricing the whole bathroom? Remodels average $15,586 nationally and run from $6,456 to $24,715 (This Old House, updated Dec 2026).</p>
-      <p class="big">Right now this page is only for homeowners who want a new shower or a tub to shower conversion. We can't price tile work or other projects here, so we won't ask for your number.</p>
-      <button class="btn again" type="button">Price a shower instead</button>
+      <p class="big">Pricing the whole bathroom? Remodels average $15,586 nationally and run from $6,456 to $24,715 (This Old House, updated Dec 2026).</p>
+      <p class="big">Right now this page is only for homeowners who want a new shower, or a new tub and walls. We can't price a whole bathroom or tile work here, so we won't ask for your number.</p>
+      <button class="btn again" type="button">Price a shower or tub instead</button>
     </section>
 
     <section class="step" id="s-renter" hidden>
       <h2 tabindex="-1">Thanks for checking</h2>
-      <p class="big">A new shower needs the owner's OK, so this page is for homeowners. If you rent, send it to your landlord so they can see what it would cost.</p>
+      <p class="big">A new shower or tub needs the owner's OK, so this page is for homeowners. If you rent, send it to your landlord so they can see what it would cost.</p>
       <button class="btn again" type="button">Start over</button>
     </section>
 
-    <section class="step" id="s-zip" hidden>
-      <h2 tabindex="-1">What ZIP code is the home in?</h2>
-      <p class="sub">This tells us if All County One Day Bath works in your area.</p>
-      <form class="fields" id="zipForm" method="post" novalidate>
-        <div class="f" id="w_zip"><label for="zip">ZIP code</label><input id="zip" name="postal-code" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5 digits"><p class="e" role="alert">Enter the 5 digit ZIP code of the home.</p></div>
+    <section class="step" id="s-address" hidden>
+      <h2 tabindex="-1">Where is the home?</h2>
+      <p class="sub">This tells us if <span data-c="name"></span> works in your area.</p>
+      <form class="fields" id="addressForm" method="post" novalidate>
+        <div class="f" id="w_street"><label for="street">Street address</label><input id="street" name="address-line1" autocomplete="address-line1" autocapitalize="words" placeholder="House number and street"><p class="e" role="alert">Enter the street address, with the house number.</p></div>
+        <div class="two near">
+          <div class="f" id="w_city"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" autocapitalize="words" placeholder="City or town"><p class="e" role="alert">Enter the city or town.</p></div>
+          <div class="f" id="w_zip"><label for="zip">ZIP code</label><input id="zip" name="postal-code" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5 digits"><p class="e" role="alert">Enter the 5 digit ZIP code of the home.</p></div>
+        </div>
         <button class="btn" type="submit">Continue</button>
       </form>
     </section>
@@ -188,17 +291,15 @@ footer a{color:inherit}
         <div class="two">
           <div class="f" id="w_phone"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555"><p class="e" role="alert">Enter a 10 digit mobile number.</p></div>
           <div class="f" id="w_email"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@example.com"><p class="e" role="alert">Enter your email address.</p></div>
-          <div class="f" id="w_street"><label for="street">Street address</label><input id="street" name="address-line1" autocomplete="address-line1" autocapitalize="words" placeholder="House number and street"><p class="e" role="alert">Enter the street address, with the house number.</p></div>
-          <div class="f" id="w_city"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" autocapitalize="words" placeholder="City or town"><p class="e" role="alert">Enter the city or town.</p></div>
         </div>
         <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
-        <p class="fine">All County One Day Bath will use your info to contact you about your project.</p>
+        <p class="fine"><span data-c="name"></span> will use your info to contact you about your project.</p>
         <div id="w_agree">
-          <label class="agree"><input type="checkbox" id="agree" autocomplete="off"><span id="consentText">I agree to get marketing calls, texts and emails from All County One Day Bath at the number and email provided, including ones that use automated technology or an artificial or prerecorded voice. I don't have to agree to this to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>
-          <p class="e" role="alert">Tick the box so All County One Day Bath can contact you.</p>
+          <label class="agree"><input type="checkbox" id="agree" autocomplete="off"><span id="consentText">I agree to get marketing calls, texts and emails from <span data-c="name"></span> at the number and email provided, including ones that use automated technology or an artificial or prerecorded voice. I don't have to agree to this to buy anything. Message and data rates may apply. Reply STOP to opt out.</span></label>
+          <p class="e" role="alert">Tick the box so <span data-c="name"></span> can contact you.</p>
         </div>
         <button class="btn" type="submit">See my price range</button>
-        <p class="fine after"><a href="https://www.allcountyonedaybath.com/privacy-policy" target="_blank" rel="noopener">All County One Day Bath privacy policy</a></p>
+        <p class="fine after"><a class="privacy" href="#" target="_blank" rel="noopener"><span data-c="name"></span> privacy policy</a></p>
       </form>
     </section>
 
@@ -221,20 +322,13 @@ footer a{color:inherit}
         <p class="for" id="rFor"></p>
         <p class="price" id="rPrice"></p>
         <p class="note" id="rNote"></p>
-        <p class="note" id="rBath" hidden>Doing the whole bathroom? Remodels average $15,586 nationally and run from $6,456 to $24,715.</p>
-        <p class="start" id="rStart">All County One Day Bath starts at <b>$8,731</b> for tubs and showers. The free <span class="nw">in-home</span> estimate gives you the exact price.</p>
-        <button class="btn" type="button" id="jump">Pick a time</button>
-        <div class="move">
-          <h3>What can push it up</h3>
-          <div class="rows" id="rUp"></div>
-          <h3>What keeps it down</h3>
-          <ul id="rDown"></ul>
-          <p class="fine">These are national figures from This Old House. The sources are at the bottom of this page.</p>
-        </div>
+        <p class="note">What moves the price: the size, what you pick, any plumbing changes and what's behind your walls.</p>
+        <p class="start" id="rStart"><span data-c="name"></span> starts at <b data-c="startPrice"></b> for tubs and showers. The free <span class="nw">in-home</span> estimate gives you the exact price.</p>
+        <p class="fine where" id="rWhere">These are national figures from This Old House. The sources are at the bottom of this page.</p>
       </div>
 
       <div class="away" id="away" hidden>
-        <h2 tabindex="-1">All County One Day Bath doesn't have a team near you yet</h2>
+        <h2 tabindex="-1"><span data-c="name"></span> doesn't have a team near you yet</h2>
         <p id="awayText"></p>
       </div>
 
@@ -256,13 +350,23 @@ footer a{color:inherit}
           <p class="big" id="doneText"></p>
           <button class="link" type="button" id="pickAgain" hidden>Pick a time after all</button>
         </div>
-        <p class="who">The estimate is done by All County One Day Bath. <span class="reg"></span></p>
+        <p class="who">The estimate is done by <span data-c="name"></span>. <span class="reg"></span></p>
       </div>
     </section>
 
     <button class="link" type="button" id="backBtn" hidden>Back</button>
   </div>
 </main>
+
+<div class="proof" id="proof" hidden>
+  <div class="in">
+    <section id="p-photos"><h2>Before and after</h2><p class="sub">Real jobs by <span data-c="name"></span>.</p><div class="photos" id="photos"></div></section>
+    <section id="p-does"><h2>What they do</h2><dl class="does" id="does"></dl></section>
+    <section id="p-why"><h2>Why people pick them</h2><ul class="why" id="why"></ul></section>
+    <section id="p-said"><h2>What customers say</h2><div id="said"></div></section>
+    <button class="btn" type="button" id="toQuiz"></button>
+  </div>
+</div>
 
 <section class="info" id="sources" hidden>
   <div class="in">
@@ -276,18 +380,18 @@ footer a{color:inherit}
         <tr><td>Extras, installed</td><td>Fold-down seat $300 to $800. Grab bars $150 to $500 each. Handheld shower head $100 to $300. Glass door $1,200 to $3,000 frameless, $400 to $1,200 framed</td><td>This Old House, Tub-to-Shower Conversion Cost, updated Dec 2026 (national)</td></tr>
         <tr><td>Plumbing, floor and tub removal</td><td>Moving a drain $900 to $1,100. Adding or moving water lines $700 or more. Reinforcing the floor for a walk-in or no-curb shower $1,000 or more. Taking out an old tub $300 to $1,200</td><td>This Old House, Tub-to-Shower Conversion Cost, updated Dec 2026 (national)</td></tr>
         <tr><td>Hidden damage and hauling</td><td>Fixing a damaged floor, framing or drywall $1,500 to $5,000 or more. Hauling away old tile, shower bases or tubs $150 to $300 or more</td><td>This Old House, Shower Remodel Cost, updated Jun 2026 (national)</td></tr>
-        <tr id="srcBath" hidden><td>Whole bathroom remodel</td><td>$6,456 to $24,715, about $15,586 on average</td><td>This Old House, Bathroom Remodel Cost, updated Dec 2026 (national)</td></tr>
-        <tr id="srcStart"><td>All County One Day Bath</td><td>Starts at $8,731 for tubs and showers</td><td>All County One Day Bath, Dec 2026</td></tr>
+        <tr><td>Whole bathroom remodel</td><td>$6,456 to $24,715, about $15,586 on average</td><td>This Old House, Bathroom Remodel Cost, updated Dec 2026 (national)</td></tr>
+        <tr id="srcStart"><td data-c="name"></td><td>Starts at <span data-c="startPrice"></span> for tubs and showers</td><td><span data-c="name"></span>, <span data-c="startPriceDate"></span></td></tr>
       </tbody>
     </table>
     <p>Your price depends on your bathroom, what you pick and what's behind the walls.</p>
   </div>
 </section>
 
-<footer><div class="in">
-  <p>All County One Day Bath. <span class="reg"></span></p>
-  <p>Bath Pal is a free service that connects homeowners with All County One Day Bath for tub and shower projects. Bath Pal does not do the work. Price ranges here are national estimates. All County One Day Bath gives you your price.</p>
-  <p><a href="https://www.allcountyonedaybath.com/privacy-policy" target="_blank" rel="noopener">All County One Day Bath privacy policy</a></p>
+<footer class="foot"><div class="in">
+  <p><span data-c="name"></span>. <span class="reg"></span></p>
+  <p>Bath Pal is a free service that connects homeowners with <span data-c="name"></span> for tub and shower projects. Bath Pal does not do the work. Price ranges here are national estimates. <span data-c="name"></span> gives you your price.</p>
+  <p><a class="privacy" href="#" target="_blank" rel="noopener"><span data-c="name"></span> privacy policy</a></p>
   <p>&copy; <span id="yr">2026</span> Bath Pal</p>
 </div></footer>
 
@@ -297,59 +401,45 @@ footer a{color:inherit}
 (function () {
 'use strict';
 
-/* ---------- Fill these in ---------- */
-var CONFIG = {
-  WEBHOOK_URL: 'https://services.leadconnectorhq.com/hooks/jfcDigX68fpqfA6vHcYK/webhook-trigger/u6ZJvshQWapeQFNSPKlU',         // gets event "lead". Empty = preview, nothing is sent
-  BOOKING_WEBHOOK_URL: 'https://services.leadconnectorhq.com/hooks/jfcDigX68fpqfA6vHcYK/webhook-trigger/Q1TXX4QXbrsMl8GoKrjw', // gets event "booking". It has its own address so a time picked seconds after the lead is never skipped
-  META_PIXEL_ID: '2716336938830230',   // empty = no pixel. The Lead event fires only for leads that are sent
-  PA_REGISTRATION: ''  // All County's Pennsylvania registration number, as the state writes it. Empty = that line stays off the page
-};
-var NJ_REGISTRATION = 'NJ\u00a0#13VH11632300';
-var SOURCE = 'Bath Pal shower cost';
+/* ---------- One page for every ad. ?ad=N says which ad they came from, ?book=1 is the booking-only view ---------- */
 var YEAR = Math.max(2027, new Date().getFullYear()); // the year in the headline: 2027 from launch on, then it turns over by itself
-
-// The headline follows the ad: ?v=bath is the bathroom version, anything else is the walk-in shower version
-var VERSIONS = {
-  shower: { title: "Here's what a new walk-in shower should cost you in " + YEAR, sub: 'Answer 7 quick questions to see your range.' },
-  bath: { title: "Here's what a bathroom remodel should cost you in " + YEAR, sub: "Let's start with your tub or shower." },
-  book: { title: 'Pick a time for your free in-home estimate', sub: 'All County One Day Bath will call to confirm it.' }
-};
-
-// ZIP codes All County One Day Bath covers. The same 319 the ads target: 187 in New Jersey, 132 in Pennsylvania
-var ZIPS = new Set(('08001 08002 08003 08004 08007 08009 08010 08011 08012 08014 08015 08016 08018 08019 08020 08021 08022 08023 08025 08026 08027 08028 08029 08030 08031 08032 08033 08034 08035 08036 08037 08038 08039 08041 08042 08043 08045 08046 08048 08049 08051 08052 08053 08054 08055 08056 08057 08059 08060 08061 08062 08063 08064 08065 08066 08067 08068 08069 08070 08071 08072 08073 08074 08075 08077 08078 08079 08080 08081 08083 08084 08085 08086 08088 08089 08090 08091 08093 08094 08095 08096 08097 08098 08099 08106 08107 08108 08109 08110 08201 08202 08203 08204 08205 08210 08212 08213 08214 08215 08217 08218 08219 08220 08221 08223 08224 08225 08226 08230 08231 08232 08234 08240 08241 08242 08243 08244 08245 08246 08247 08248 08250 08251 08252 08260 08270 08302 08310 08311 08312 08313 08314 08315 08316 08317 08318 08319 08320 08321 08322 08323 08324 08326 08327 08328 08329 08330 08332 08340 08341 08342 08343 08344 08345 08346 08348 08349 08350 08352 08353 08360 08361 08362 08401 08402 08403 08406 08505 08511 08512 08515 08518 08520 08525 08534 08540 08541 08542 08543 08544 08550 08554 08561 08562 08640 08641 08691 18001 18002 18003 18011 18013 18014 18015 18016 18017 18018 18020 18025 18034 18035 18036 18037 18038 18039 18040 18042 18043 18044 18045 18052 18055 18058 18063 18064 18067 18072 18077 18081 18083 18085 18086 18088 18091 18301 18302 18320 18321 18322 18327 18335 18343 18344 18346 18351 18352 18353 18354 18355 18356 18360 18370 18372 18466 18610 18901 18902 18910 18911 18912 18913 18914 18916 18917 18920 18921 18922 18923 18925 18926 18927 18928 18929 18930 18931 18932 18933 18934 18935 18938 18940 18942 18943 18944 18946 18947 18949 18950 18951 18953 18954 18955 18956 18960 18962 18963 18966 18968 18970 18972 18974 18976 18977 18980 18981 18991 19007 19020 19021 19030 19047 19053 19054 19055 19056 19057 19058 19067 19076 19078 19079 19083 19085 19087 19094 19403 19406 19422 19446').split(' '));
+var ZIPS = new Set(CLIENT.zips.split(' '));
 
 /* ---------- State ---------- */
 var $ = function (id) { return document.getElementById(id); };
 var qs = new URLSearchParams(location.search);
 var BOOK = qs.get('book') === '1';
-var VERSION = BOOK ? 'book' : qs.get('v') === 'bath' ? 'bath' : 'shower';
 var AD = (qs.get('ad') || '').replace(/\D/g, '');
 var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 var FIRST = BOOK ? 'bookform' : 'q:project';
 var VISIT = Math.random().toString(36).slice(2);
 var LEAD_ID = newLeadId();
 var loadedAt = Date.now(), paintedAt = 0;
-var S = {}, cur = FIRST, hist = [], curQ = null;
+var S = {}, cur = FIRST, hist = [];
 var person = null, consentAt = null, day = null, win = null;
 var locked = false, leadSent = false, bookingSent = false;
 
-$('heroTitle').textContent = VERSIONS[VERSION].title;
-$('heroSub').textContent = VERSIONS[VERSION].sub;
-document.title = (VERSION === 'bath' ? 'What Should a Bathroom Remodel Cost in ' : 'What Should a New Walk-In Shower Cost in ') + YEAR + '? | Bath Pal';
+/* ---------- Words that depend on the client, the year or the view ---------- */
+$('heroTitle').textContent = BOOK ? 'Pick a time for your free in-home estimate' : "Here's what a new shower or bathroom should cost you in " + YEAR;
+$('heroSub').textContent = BOOK ? CLIENT.name + ' will call to confirm it.' : 'Answer 3 quick questions to see your price range.';
+document.title = BOOK ? 'Pick a Time for Your Free In-Home Estimate | Bath Pal' : 'What Should a New Shower or Bathroom Cost in ' + YEAR + '? | Bath Pal';
 $('yr').textContent = new Date().getFullYear();
-if (BOOK) document.title = 'Pick a Time for Your Free In-Home Estimate | Bath Pal';
-['otherBath', 'rBath', 'srcBath'].forEach(function (id) { $(id).hidden = VERSION !== 'bath'; });
-document.querySelectorAll('.reg').forEach(function (e) {
-  e.textContent = 'Registered New Jersey contractor, ' + NJ_REGISTRATION + '.' + (CONFIG.PA_REGISTRATION ? ' Registered Pennsylvania contractor, ' + CONFIG.PA_REGISTRATION + '.' : '');
+document.querySelectorAll('[data-c]').forEach(function (e) {
+  var k = e.getAttribute('data-c');
+  e.textContent = k === 'startPrice' ? money(CLIENT.startPrice) : CLIENT[k];
 });
-if (!CONFIG.WEBHOOK_URL) $('previewNote').hidden = false;
+document.querySelectorAll('.privacy').forEach(function (a) { a.href = CLIENT.privacyUrl; });
+document.querySelectorAll('.reg').forEach(function (e) {
+  e.textContent = CLIENT.registrations.filter(function (r) { return r.number; }).map(function (r) { return 'Registered ' + r.state + ' contractor, ' + r.number + '.'; }).join(' ');
+});
+if (!CLIENT.leadWebhook) $('previewNote').hidden = false;
 
 /* ---------- Helpers ---------- */
-// AC- and 6 characters. No vowels, and nothing that looks like something else (0 O, 1 I L, 2 Z, 5 S, 8 B)
+// The client's letters and 6 characters. No vowels, and nothing that looks like something else (0 O, 1 I L, 2 Z, 5 S, 8 B)
 function newLeadId() {
   var set = '2345679CDFGHJKMNPQRTVWXY', out = '', b = new Uint8Array(1);
   while (out.length < 6) { crypto.getRandomValues(b); if (b[0] < 240) out += set[b[0] % 24]; }
-  return 'AC-' + out;
+  return CLIENT.leadIdPrefix + '-' + out;
 }
 function money(n) { return '$' + n.toLocaleString('en-US'); }
 function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -371,46 +461,13 @@ function readableET(date) {
   return p.weekday + ', ' + p.month + ' ' + p.day + ', ' + p.year + ', ' + p.hour + ':' + p.minute + ' ' + p.dayPeriod + ' ET';
 }
 
-/* ---------- Questions ---------- */
-function isTub() { return S.project === 'tub'; }
-function only(p) { return function () { return S.project === p; }; }
+/* ---------- The 3 questions ---------- */
 var QUESTIONS = [
-  { id: 'project', title: 'What do you want done?', opts: [
-    { v: 'tub', t: 'Swap my tub for a walk-in shower' },
-    { v: 'walkin', t: 'Put in a new walk-in shower' },
+  { id: 'project', title: 'What do you want to change?', opts: [
+    { v: 'tub', t: 'Tub to walk-in shower' },
     { v: 'replace', t: 'Replace my old shower' },
-    { v: 'other', t: VERSION === 'bath' ? 'The whole bathroom, or other work' : 'Tile work or something else' } ] },
-  { id: 'pain', title: function () { return 'What bothers you most about ' + ({ tub: 'your tub', replace: 'your shower' }[S.project] || 'what you have now') + '?'; }, opts: [
-    { v: 'step', t: "It's hard to step in and out" },
-    { v: 'slip', t: 'Someone slipped, or almost did' },
-    { v: 'mold', t: 'Mold or mildew keeps coming back' },
-    { v: 'leak', t: 'It leaks' },
-    { v: 'old', t: "It's old and worn out" },
-    { v: 'clean', t: "It's hard to keep clean" },
-    { v: 'none', t: 'Nothing. I just want a new one' } ] },
-  { id: 'matters', title: 'What matters most to you?', opts: [
-    { v: 'safe', t: 'Safe and easy to get into' },
-    { v: 'clean', t: 'Easy to keep clean' },
-    { v: 'looks', t: 'How it looks' },
-    { v: 'fast', t: 'Getting it done fast' },
-    { v: 'cost', t: 'Keeping the cost down' } ] },
-  { id: 'now', title: "What's there now?", opts: [
-    { v: 'combo', t: 'A tub with a shower over it', show: isTub },
-    { v: 'tubonly', t: 'A tub with no shower', show: isTub },
-    { v: 'bigtub', t: 'A big corner or jetted tub', show: isTub },
-    { v: 'tub', t: 'A tub', show: only('walkin') },
-    { v: 'shower', t: 'An older shower', show: only('walkin') },
-    { v: 'empty', t: "Nothing yet. It's a new spot", show: only('walkin') },
-    { v: 'stall', t: 'A fiberglass or plastic stall', show: only('replace') },
-    { v: 'tile', t: 'A tile shower', show: only('replace') },
-    { v: 'unsure', t: "I'm not sure", show: only('replace') } ] },
-  { id: 'extras', multi: true, title: 'Want any of these in it?', sub: 'Pick as many as you like.', opts: [
-    { v: 'seat', t: 'A seat or bench' },
-    { v: 'bars', t: 'Grab bars' },
-    { v: 'hand', t: 'A handheld shower head' },
-    { v: 'glass', t: 'A glass door' },
-    { v: 'nocurb', t: 'No curb to step over' },
-    { v: 'none', t: 'None of these' } ] },
+    { v: 'newtub', t: 'New tub and walls' },
+    { v: 'other', t: 'The whole bathroom' } ] },
   { id: 'timeline', title: 'When do you want it done?', opts: [
     { v: 'asap', t: 'As soon as possible' },
     { v: '1-3', t: 'In the next 1 to 3 months' },
@@ -418,15 +475,10 @@ var QUESTIONS = [
     { v: 'planning', t: "I'm just planning ahead" } ] },
   { id: 'owner', title: 'Do you own the home?', opts: [ { v: 'yes', t: 'Yes, I own it' }, { v: 'no', t: 'No, I rent' } ] }
 ];
-var PROJECT_LABEL = { tub: 'Tub-to-shower conversion', walkin: 'New walk-in shower', replace: 'Replace my old shower' };
+var PROJECT_LABEL = { tub: 'Tub-to-shower conversion', replace: 'Replace my old shower', newtub: 'New tub and walls' };
 var TIMELINE_LABEL = { asap: 'As soon as possible', '1-3': 'Next 1 to 3 months', '3-6': '3 to 6 months', planning: 'Just planning ahead' };
 
 function qById(id) { return QUESTIONS.filter(function (q) { return q.id === id; })[0]; }
-function said(id) { // the answer in the words they tapped
-  var v = [].concat(S[id] || []);
-  return qById(id).opts.filter(function (o) { return v.indexOf(o.v) >= 0; }).map(function (o) { return o.t; }).join(', ');
-}
-function wants(x) { return (S.extras || []).indexOf(x) >= 0; }
 
 /* ---------- Screens. The phone's own back button goes back one question too ---------- */
 function state() { return { visit: VISIT, cur: cur, hist: hist.slice() }; }
@@ -451,12 +503,13 @@ function paint() {
   var q = cur.indexOf('q:') === 0 ? qById(cur.slice(2)) : null, sec = q ? 's-q' : 's-' + cur;
   document.querySelectorAll('.step').forEach(function (s) { s.hidden = s.id !== sec; });
   if (q) renderQ(q);
-  var pos = q ? QUESTIONS.indexOf(q) + 1 : cur === 'zip' ? 8 : cur === 'contact' ? 9 : 0;
+  var n = QUESTIONS.length, pos = q ? QUESTIONS.indexOf(q) + 1 : cur === 'address' ? n + 1 : cur === 'contact' ? n + 2 : 0;
   $('prog').hidden = !pos;
-  $('progLabel').textContent = q ? pos + ' of ' + QUESTIONS.length : pos === 8 ? 'Almost done' : 'Last step';
-  $('bar').style.width = pos * 10 + '%';
+  $('progLabel').textContent = q ? pos + ' of ' + n : cur === 'address' ? 'Almost done' : 'Last step';
+  $('bar').style.width = Math.round(pos / (n + 2.5) * 100) + '%';
   $('backBtn').hidden = locked || !hist.length;
   $('sources').hidden = cur !== 'result' || BOOK;
+  paintProof();
   document.body.classList.toggle('started', cur !== FIRST);
   paintedAt = Date.now();
   if (hist.length || document.body.classList.contains('started')) {
@@ -470,91 +523,77 @@ document.querySelectorAll('.again').forEach(function (b) {
 });
 
 function renderQ(q) {
-  curQ = q;
-  $('qTitle').textContent = typeof q.title === 'function' ? q.title() : q.title;
-  $('qSub').textContent = q.sub || ''; $('qSub').hidden = !q.sub;
-  var box = $('qOpts'), opts = q.opts.filter(function (o) { return !o.show || o.show(); });
-  box.innerHTML = ''; box.className = 'opts' + (q.multi ? ' multi' : '');
-  opts.forEach(function (o) {
-    var b = el('button', 'opt', o.t); b.type = 'button'; b.setAttribute('data-v', o.v);
-    if (q.multi) b.setAttribute('aria-pressed', String((S[q.id] || []).indexOf(o.v) >= 0));
-    else if (S[q.id] === o.v) b.classList.add('was');
+  $('qTitle').textContent = q.title;
+  var box = $('qOpts'); box.innerHTML = '';
+  q.opts.forEach(function (o) {
+    var b = el('button', 'opt' + (S[q.id] === o.v ? ' was' : ''), o.t); b.type = 'button'; b.setAttribute('data-v', o.v);
     b.addEventListener('click', function () {
       if (Date.now() - paintedAt < 400) return; // a double tap, even a slow one, must not answer the next question
-      if (!q.multi) { S[q.id] = o.v; answered(q); return; }
-      var sel = S[q.id] || [], i = sel.indexOf(o.v);
-      if (i >= 0) sel.splice(i, 1);
-      else sel = o.v === 'none' ? ['none'] : sel.filter(function (x) { return x !== 'none'; }).concat(o.v);
-      S[q.id] = sel;
-      box.querySelectorAll('.opt').forEach(function (e) { e.setAttribute('aria-pressed', String(sel.indexOf(e.getAttribute('data-v')) >= 0)); });
-      $('qNext').disabled = !sel.length;
+      S[q.id] = o.v; answered(q);
     });
     box.appendChild(b);
   });
-  $('qNext').hidden = !q.multi;
-  $('qNext').disabled = !(q.multi && (S[q.id] || []).length);
 }
-$('qNext').addEventListener('click', function () { answered(curQ); });
-
 function answered(q) {
-  if (q.id === 'project') {
-    if (S.project === 'other') { go('other'); return; }
-    var now = qById('now').opts.filter(function (o) { return o.v === S.now && o.show(); });
-    if (!now.length) delete S.now; // they went back and changed the project
-  }
+  if (S[q.id] === 'other') { go('other'); return; }
   if (q.id === 'owner' && S.owner === 'no') { go('renter'); return; }
   var next = QUESTIONS[QUESTIONS.indexOf(q) + 1];
   if (next) { go('q:' + next.id); return; }
-  go('zip');
-  $('zip').focus({ preventScroll: true });
+  go('address');
+  $('street').focus({ preventScroll: true });
 }
 
+/* ---------- Proof under the quiz: built from the lists in the client block ---------- */
+function buildProof() {
+  CLIENT.photos.forEach(function (p, n) {
+    if (n && !p.wide && CLIENT.photos[n - 1].wide) $('photos').appendChild(el('h3', '', 'More of their finished jobs'));
+    var f = el('figure', p.wide ? 'wide' : ''), i = new Image();
+    i.loading = 'lazy'; i.decoding = 'async'; i.width = p.w; i.height = p.h; i.alt = p.alt; i.src = p.src;
+    f.appendChild(i); f.appendChild(el('figcaption', '', p.text)); $('photos').appendChild(f);
+  });
+  CLIENT.whatTheyDo.forEach(function (x) { var d = el('div'); d.appendChild(el('dt', '', x.name)); d.appendChild(el('dd', '', x.text)); $('does').appendChild(d); });
+  CLIENT.whyThem.forEach(function (t) { $('why').appendChild(el('li', '', t)); });
+  CLIENT.reviews.forEach(function (r) { var b = el('blockquote', 'said'); b.appendChild(el('p', '', '\u201c' + r.text + '\u201d')); b.appendChild(el('footer', '', r.by)); $('said').appendChild(b); });
+  $('p-photos').hidden = !CLIENT.photos.length; $('p-does').hidden = !CLIENT.whatTheyDo.length;
+  $('p-why').hidden = !CLIENT.whyThem.length; $('p-said').hidden = !CLIENT.reviews.length;
+}
+// It stays off where it can't help: the booking link, renters, the whole bathroom and homes outside the area
+function paintProof() {
+  var priced = cur === 'result';
+  $('proof').hidden = BOOK || cur === 'other' || cur === 'renter' || (priced && !$('away').hidden);
+  $('toQuiz').textContent = priced ? 'Pick a time for my free estimate' : 'See my price range';
+  $('toQuiz').hidden = priced && $('pickChoose').hidden;
+}
+$('toQuiz').addEventListener('click', function () {
+  var to = cur === 'result' ? $('pick') : $('card');
+  to.scrollIntoView({ behavior: 'smooth', block: cur === FIRST ? 'center' : 'start' });
+  var h = [].filter.call(to.querySelectorAll('h2'), function (e) { return e.offsetParent; })[0]; if (h) h.focus({ preventScroll: true });
+});
+
 /* ---------- Price: published national figures (table at the bottom of the page) ---------- */
+// There is no national figure in that table for a new tub with walls, so that one shows where the client starts
 function range() {
-  if (isTub() || S.now === 'tub') return wants('nocurb')
-    ? { what: 'Swapping a tub for a shower with no curb. National range, installed.', lo: 8000, hi: 15000, curbIn: true, note: 'With no curb, the floor under the shower has to be reworked. That puts it higher than a standard walk-in shower.' }
-    : { what: 'Swapping a tub for a walk-in shower. National range, installed.', lo: 5000, hi: 12000, note: 'Size, the door and any plumbing changes decide where you land.' };
-  if (S.project === 'replace') return { what: 'Shower remodel. Typical national price, installed.', lo: 8500, hi: 10000, plus: true, note: 'A bigger shower or a custom design can run past that.' };
-  return { what: 'New walk-in shower. National range, installed.', lo: 4000, hi: 20000, note: 'The average is about $12,000. The low end is a basic prefab unit.' };
+  return {
+    tub: { what: 'Swapping a tub for a walk-in shower. National range, installed.', lo: 5000, hi: 15000, note: 'A standard one runs $5,000 to $12,000. With no curb to step over, it runs $8,000 to $15,000.' },
+    replace: { what: 'New walk-in shower where the old one is. National range, installed.', lo: 4000, hi: 20000, note: 'A typical shower remodel runs $8,500 to $10,000. The low end is a basic prefab unit.' },
+    newtub: { what: 'New tub with new walls around it, installed.', lo: CLIENT.startPrice, hi: '', note: '' }
+  }[S.project];
 }
-function rangeText(r) { return money(r.lo) + ' to ' + money(r.hi) + (r.plus ? '+' : ''); }
-function pushesUp(r) {
-  var up = [];
-  if (S.pain === 'leak' || S.pain === 'mold') up.push(['Damage behind the walls, if there is any', '$1,500 to $5,000+']);
-  if (S.now === 'empty') up.push(['Moving a drain', '$900 to $1,100'], ['New water lines', '$700 or more']);
-  else if (isTub() || S.now === 'tub') up.push(['Taking out the old tub', '$300 to $1,200']);
-  else up.push(['Hauling away the old shower', '$150 to $300+']);
-  if (wants('nocurb') && !r.curbIn) up.push(['Floor work for no curb', '$1,000 or more']);
-  if (wants('glass')) up.push(['Frameless glass door', '$1,200 to $3,000']);
-  if (wants('seat')) up.push(['Fold-down seat', '$300 to $800']);
-  if (wants('bars')) up.push(['Grab bars, each', '$150 to $500']);
-  if (wants('hand')) up.push(['Handheld shower head', '$100 to $300']);
-  if (up.length < 2) up.push(['Moving the drain', '$900 to $1,100']);
-  return up;
-}
-function keepsDown() {
-  return [
-    S.now === 'empty' ? '' : 'Keep the new shower where the ' + (isTub() || S.now === 'tub' ? 'tub' : 'old one') + ' is now.',
-    wants('glass') ? 'Pick a framed glass door. Those run $400 to $1,200.' : '',
-    'Go with wall panels instead of tile. They take less labor.'
-  ].filter(Boolean);
-}
+function rangeText(r) { return r.hi ? money(r.lo) + ' to ' + money(r.hi) : money(r.lo) + ' and up'; }
 function renderPrice(inArea) {
-  var r = range();
+  var r = range(), note = r.note || (inArea ? '' : 'That is where ' + CLIENT.name + ' starts for tubs and showers in the area they cover.');
   $('rFor').textContent = r.what;
   $('rPrice').textContent = rangeText(r);
-  $('rNote').textContent = r.note;
-  $('rStart').hidden = $('jump').hidden = $('srcStart').hidden = !inArea;
-  var up = $('rUp'); up.innerHTML = '';
-  pushesUp(r).forEach(function (x) { var d = el('div'); d.appendChild(el('span', null, x[0])); d.appendChild(el('b', null, x[1])); up.appendChild(d); });
-  var down = $('rDown'); down.innerHTML = '';
-  keepsDown().forEach(function (t) { down.appendChild(el('li', null, t)); });
+  $('rNote').textContent = note; $('rNote').hidden = !note;
+  $('rStart').hidden = !inArea;
+  $('rWhere').hidden = !r.hi;
+  $('srcStart').hidden = !inArea && !!r.hi;
 }
 
 /* ---------- Meta pixel (not on localhost) ---------- */
-if (CONFIG.META_PIXEL_ID && !LOCAL) {
+if (CLIENT.pixelId && !LOCAL) {
   !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
-  window.fbq('init', CONFIG.META_PIXEL_ID);
+  window.fbq('init', CLIENT.pixelId);
   window.fbq('track', 'PageView');
 }
 
@@ -562,8 +601,8 @@ if (CONFIG.META_PIXEL_ID && !LOCAL) {
 function adFields() {
   var utm = qs.get('utm_content') || '', fbclid = qs.get('fbclid') || '';
   return {
-    source: SOURCE + (BOOK ? ' (booking link)' : AD ? ' (Ad ' + AD + ')' : ''),
-    page_version: VERSION, ad: AD,
+    source: CLIENT.source + (BOOK ? ' (booking link)' : AD ? ' (Ad ' + AD + ')' : ''),
+    page_version: BOOK ? 'book' : 'shower', ad: AD,
     ad_id: qs.get('ad_id') || (/^\d{8,}$/.test(utm) ? utm : ''), adset_id: qs.get('adset_id') || '', campaign_id: qs.get('campaign_id') || '',
     utm_source: qs.get('utm_source') || '', utm_medium: qs.get('utm_medium') || '', utm_campaign: qs.get('utm_campaign') || '',
     utm_content: utm, utm_term: qs.get('utm_term') || '',
@@ -583,20 +622,16 @@ function buildLead() {
     event: 'lead', lead_id: LEAD_ID,
     first_name: n.first_name, last_name: n.last_name, full_name: n.first_name + ' ' + n.last_name,
     phone: '+1' + person.phone, email: person.email,
-    address: person.street, address1: person.street, city: person.city, state: person.zip.charAt(0) === '0' ? 'NJ' : 'PA',
+    address: person.street, address1: person.street, city: person.city, state: CLIENT.stateByZip[person.zip.slice(0, 2)] || '',
     zip_code: person.zip, zip: person.zip, country: 'US', homeowner: 'Yes',
     project_type: PROJECT_LABEL[S.project], timeline: TIMELINE_LABEL[S.timeline],
-    problems: said('pain'), matters_most: said('matters'), current_setup: said('now'), extras: said('extras'),
+    problems: '', matters_most: '', current_setup: '', extras: '',   // not asked on this page. Still sent, so nothing that reads them breaks
     estimate_low: r.lo, estimate_high: r.hi, estimate_text: rangeText(r),
     quiz_report: [
       'Wants: ' + PROJECT_LABEL[S.project],
-      'There now: ' + said('now'),
-      'Bothers them most: ' + said('pain'),
-      'Matters most: ' + said('matters'),
-      'Extras: ' + said('extras'),
       'When: ' + TIMELINE_LABEL[S.timeline],
       'Owns the home: Yes',
-      'Price shown: ' + rangeText(r) + ' (national range), and All County One Day Bath starting at $8,731'
+      'Price shown: ' + rangeText(r) + (r.hi ? ' (national range), and ' + CLIENT.name + ' starting at ' + money(CLIENT.startPrice) : ' (where ' + CLIENT.name + ' starts for tubs and showers)')
     ].join('\n'),
     in_area: 'Yes',
     consent_text: $('consentText').textContent, consent_time_et: readableET(consentAt), consent_time: consentAt.toISOString(),
@@ -613,7 +648,7 @@ function buildBooking() {
   }, adFields());
 }
 function send(data, tries) {
-  var url = data.event === 'booking' ? CONFIG.BOOKING_WEBHOOK_URL : CONFIG.WEBHOOK_URL;
+  var url = data.event === 'booking' ? CLIENT.bookingWebhook : CLIENT.leadWebhook;
   if (!url) { console.info('Preview, not sent: ' + JSON.stringify(data)); return; }
   fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), keepalive: true })
     .then(function (res) { if (!res.ok && (tries || 0) < 2) setTimeout(function () { send(data, (tries || 0) + 1); }, 1500); }, function () {
@@ -626,7 +661,7 @@ function send(data, tries) {
 }
 function isBot() { return $('website').value !== '' || $('bwebsite').value !== '' || Date.now() - loadedAt < 2500; }
 
-/* ---------- ZIP and contact ---------- */
+/* ---------- Address and contact ---------- */
 ['phone', 'bphone'].forEach(function (id) {
   $(id).addEventListener('input', function (e) {
     var d = e.target.value.replace(/\D/g, '').replace(/^1/, '').slice(0, 10), o = d;
@@ -653,9 +688,11 @@ function focusFirstBad(form) {
   return !!b;
 }
 
-$('zipForm').addEventListener('submit', function (e) {
+$('addressForm').addEventListener('submit', function (e) {
   e.preventDefault();
-  S.zip = $('zip').value;
+  S.street = clean($('street').value); S.city = cap(clean($('city').value)); S.zip = $('zip').value;
+  bad('street', S.street.length < 5 || !/\d/.test(S.street) || !/[a-z]/i.test(S.street));
+  bad('city', !/[a-z]{2}/i.test(S.city));
   bad('zip', !/^\d{5}$/.test(S.zip));
   if (focusFirstBad(e.target)) return;
   if (ZIPS.has(S.zip)) { go('contact'); return; }
@@ -664,12 +701,10 @@ $('zipForm').addEventListener('submit', function (e) {
 
 $('contactForm').addEventListener('submit', function (e) {
   e.preventDefault();
-  var p = { name: clean($('name').value), phone: digits($('phone').value), email: clean($('email').value), street: clean($('street').value), city: cap(clean($('city').value)), zip: S.zip };
+  var p = { name: clean($('name').value), phone: digits($('phone').value), email: clean($('email').value), street: S.street, city: S.city, zip: S.zip };
   bad('name', !okName(p.name));
   bad('phone', !okPhone(p.phone));
   bad('email', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email));
-  bad('street', p.street.length < 5 || !/\d/.test(p.street) || !/[a-z]/i.test(p.street));
-  bad('city', !/[a-z]{2}/i.test(p.city));
   bad('agree', !$('agree').checked);
   if (focusFirstBad(e.target)) return;
   if (!consentAt) consentAt = new Date();
@@ -679,7 +714,7 @@ $('contactForm').addEventListener('submit', function (e) {
     var lead = buildLead();
     send(lead);
     if (window.fbq && lead.test !== 'Yes') {
-      window.fbq('init', CONFIG.META_PIXEL_ID, { em: p.email.toLowerCase(), ph: '1' + p.phone, fn: lead.first_name.toLowerCase(), ln: lead.last_name.toLowerCase(), ct: p.city.toLowerCase().replace(/[^a-z]/g, ''), st: lead.state.toLowerCase(), zp: p.zip, country: 'us' });
+      window.fbq('init', CLIENT.pixelId, { em: p.email.toLowerCase(), ph: '1' + p.phone, fn: lead.first_name.toLowerCase(), ln: lead.last_name.toLowerCase(), ct: p.city.toLowerCase().replace(/[^a-z]/g, ''), st: lead.state.toLowerCase(), zp: p.zip, country: 'us' });
       window.fbq('track', 'Lead', { content_name: 'Shower cost' }, { eventID: LEAD_ID });
     }
   }
@@ -703,24 +738,18 @@ if (BOOK) { $('priceBox').hidden = true; $('pick').className += ' alone'; $('awa
 function showAway(zip) {
   $('awayText').textContent = BOOK
     ? 'ZIP code ' + zip + ' is outside the area they cover, so there is no visit to book. Thank you for checking.'
-    : 'ZIP code ' + zip + " is outside the area they cover, so we won't ask for your name or number. You can still use this range to check any quote you get.";
+    : 'ZIP code ' + zip + " is outside the area they cover, so we won't ask for your name or number. You can still use these numbers to check any quote you get.";
   $('away').hidden = false; $('pick').hidden = true;
 }
 
 /* ---------- Pick a time. Days are New York days ---------- */
-var CLOSED = ['12-25', '01-01'];
-var WINDOWS = [
-  { name: 'Morning', hours: '9 to 12', send: 'Morning, 9 AM to 12 PM', say: 'in the morning (9 AM to 12 PM)' },
-  { name: 'Afternoon', hours: '12 to 4', send: 'Afternoon, 12 to 4 PM', say: 'in the afternoon (12 to 4 PM)' },
-  { name: 'Evening', hours: '4 to 7', send: 'Evening, 4 to 7 PM', say: 'in the evening (4 to 7 PM)' }
-];
-function openDays() { // the next 8 open days from tomorrow: Monday to Saturday, never a day in CLOSED
+function openDays() { // the next 8 open days from tomorrow: Monday to Saturday, never one of the client's closed days
   var p = newYork(new Date(), { year: 'numeric', month: 'numeric', day: 'numeric' });
   var t = Date.UTC(+p.year, p.month - 1, +p.day), out = [];
   while (out.length < 8) {
     t += 864e5;
     var d = new Date(t), date = d.toISOString().slice(0, 10);
-    if (d.getUTCDay() === 0 || CLOSED.indexOf(date.slice(5)) >= 0) continue;
+    if (d.getUTCDay() === 0 || CLIENT.closedDays.indexOf(date.slice(5)) >= 0) continue;
     out.push({
       date: date,
       dow: d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short' }),
@@ -745,22 +774,18 @@ function choices(box, list, first, second, label, onPick) {
 function ready() { $('request').disabled = !(day && win); $('pickErr').hidden = true; }
 function showPicker() {
   day = win = null;
-  $('jump').hidden = false; $('away').hidden = true; $('pick').hidden = false; $('pickChoose').hidden = false; $('pickDone').hidden = true; $('winBox').hidden = true;
+  $('away').hidden = true; $('pick').hidden = false; $('pickChoose').hidden = false; $('pickDone').hidden = true; $('winBox').hidden = true;
   choices($('days'), openDays(), 'dow', 'md', 'long', function (d) { day = d; $('winBox').hidden = false; ready(); });
-  choices($('wins'), WINDOWS, 'name', 'hours', 'send', function (w) { win = w; ready(); });
-  ready();
+  choices($('wins'), CLIENT.visitTimes, 'name', 'hours', 'send', function (w) { win = w; ready(); });
+  ready(); paintProof();
 }
 function done(title, text, again) {
-  $('jump').hidden = $('pickChoose').hidden = true; $('pickDone').hidden = false;
+  $('pickChoose').hidden = true; $('pickDone').hidden = false; paintProof();
   $('doneTitle').textContent = title; $('doneText').textContent = ''; $('pickAgain').hidden = !again;
   text.split(/(\(\d{3}\) \d{3}-\d{4})/).forEach(function (t, i) { $('doneText').appendChild(el('span', i % 2 ? 'nw' : null, t)); }); // the phone number stays on one line
   $('pick').scrollIntoView({ block: BOOK ? 'center' : 'start' });
   $('doneTitle').focus({ preventScroll: true });
 }
-$('jump').addEventListener('click', function () {
-  $('pick').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  $('pick').querySelector('h2').focus({ preventScroll: true });
-});
 $('request').addEventListener('click', function () {
   if (!day || !win || bookingSent) return;
   if (!openDays().some(function (d) { return d.date === day.date; })) { // the page stayed open past midnight
@@ -769,19 +794,21 @@ $('request').addEventListener('click', function () {
   bookingSent = true;
   if (!isBot()) send(buildBooking());
   lock();
-  done('Got it, ' + nameFields(person.name).first_name + '.', 'You asked for ' + day.long + ', ' + win.say + '. All County One Day Bath will call you at ' + showPhone(person.phone) + ' to confirm the exact time.');
+  done('Got it, ' + nameFields(person.name).first_name + '.', 'You asked for ' + day.long + ', ' + win.say + '. ' + CLIENT.name + ' will call you at ' + showPhone(person.phone) + ' to confirm the exact time.');
 });
 $('callFirst').addEventListener('click', function () {
   done('No problem.', BOOK
-    ? 'All County One Day Bath has the form you sent. They will call you, and you can set a time with them then.'
-    : 'All County One Day Bath will call you at ' + showPhone(person.phone) + '. You can ask your questions and set a time with them then.', true);
+    ? CLIENT.name + ' has the form you sent. They will call you, and you can set a time with them then.'
+    : CLIENT.name + ' will call you at ' + showPhone(person.phone) + '. You can ask your questions and set a time with them then.', true);
 });
 $('pickAgain').addEventListener('click', function () { showPicker(); $('pick').scrollIntoView({ block: 'start' }); });
 
 /* ---------- Start ---------- */
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 history.replaceState(state(), '');
+buildProof();
 paint();
+document.documentElement.className = '';
 })();
 </script>
 </body>
