@@ -169,10 +169,9 @@ a{color:var(--blue-d)}
 .pickbtn b{display:block;font-size:16px;font-weight:600}
 .pickbtn span{font-size:14.5px;color:var(--muted)}
 .pickbtn[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
-.pick .f{margin:18px 0 0}
-.pick .f label{margin:0 0 8px;font-size:16px}
 #pickErr{display:block}
 #request{scroll-margin-bottom:14px}
+#details{scroll-margin-bottom:44px} /* the top of the button shows under the fields */
 .who{margin:18px 0 0;font-size:14px;color:var(--muted)}
 .vid{margin-top:24px}
 .vid h3{margin:0 0 10px;font-size:18px;line-height:1.3;font-weight:600;text-align:center;text-wrap:balance}
@@ -307,6 +306,7 @@ a{color:var(--blue-d)}
           <div class="f" id="w_phone"><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555"><p class="e" role="alert">Enter a 10 digit mobile number.</p></div>
           <div class="f" id="w_email"><label for="email">Email (optional)</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="you@example.com"><p class="e" role="alert">Check the email address, or leave it empty.</p></div>
         </div>
+        <div class="f" id="w_street"><label for="street">Street address</label><input id="street" name="address-line1" autocomplete="address-line1" autocapitalize="words" placeholder="House number and street"><p class="e" role="alert">Enter the street address, with the house number.</p></div>
         <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="fine" id="infoLine">We'll pass your info to a local bath company, and they'll contact you about your project.</p>
         <button class="btn" type="submit">See my price range</button>
@@ -334,7 +334,15 @@ a{color:var(--blue-d)}
             <h3 id="winLabel">What time of day?</h3>
             <div class="wins" id="wins" role="group" aria-labelledby="winLabel"></div>
           </div>
-          <div class="f" id="w_bphone" hidden><label for="bphone">Mobile number you put on the form</label><input id="bphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555"><p class="e" role="alert">Enter the 10 digit mobile number you put on the form.</p></div>
+          <div id="details" role="group" aria-labelledby="detailsLabel" hidden>
+            <h3 id="detailsLabel">Your details</h3>
+            <div class="two">
+              <div class="f" id="w_bname"><label for="bname">Full name</label><input id="bname" name="name" autocomplete="name" autocapitalize="words" placeholder="First and last name"><p class="e" role="alert">Enter your first and last name.</p></div>
+              <div class="f" id="w_bphone"><label for="bphone">Mobile phone</label><input id="bphone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-5555"><p class="e" role="alert">Enter a 10 digit mobile number.</p></div>
+              <div class="f" id="w_bstreet"><label for="bstreet">Street address</label><input id="bstreet" name="address-line1" autocomplete="address-line1" autocapitalize="words" placeholder="House number and street"><p class="e" role="alert">Enter the street address, with the house number.</p></div>
+              <div class="f" id="w_bzip"><label for="bzip">ZIP code</label><input id="bzip" name="postal-code" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="5 digits"><p class="e" role="alert">Enter the 5 digit ZIP code of the home.</p></div>
+            </div>
+          </div>
           <div class="hp" aria-hidden="true"><label>Website<input id="bwebsite" tabindex="-1" autocomplete="off"></label></div>
           <p class="e" id="pickErr" role="alert" hidden></p>
           <button class="btn" type="submit" id="request" disabled>Request this time</button>
@@ -398,7 +406,7 @@ a{color:var(--blue-d)}
 (function () {
 'use strict';
 
-/* ---------- One page for every ad. ?ad=N says which ad they came from, ?book=1 is only the time picker, for people who already sent the form on the ad ---------- */
+/* ---------- One page for every ad. ?ad=N says which ad they came from, ?book=1 is only the time picker and 4 fields, for people who already sent the form on the ad ---------- */
 var YEAR = Math.max(2027, new Date().getFullYear()); // the year in the headline: 2027 from launch on, then it turns over by itself
 var ZIPS = new Set(CLIENT.zips.split(' '));
 
@@ -445,9 +453,13 @@ function cookie(k) { var m = document.cookie.match('(?:^|; )' + k + '=([^;]*)');
 function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function digits(s) { return s.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); }
 function showPhone(d) { return '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6); }
+// It takes no taps for 0.4 seconds, so the second half of a double tap can't land on it
+function hold(id) { $(id).style.pointerEvents = 'none'; setTimeout(function () { $(id).style.pointerEvents = ''; }, 400); }
 function bad(id, isBad) { $('w_' + id).classList.toggle('bad', isBad); return isBad; }
 function okName(s) { return s.split(' ').length > 1 && /[a-z]/i.test(s); }
 function okPhone(d) { return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) && !/^(\d)\1{9}$/.test(d); }
+function okStreet(s) { return s.length > 4 && /\d/.test(s) && /[a-z]/i.test(s); }
+function okZip(s) { return /^\d{5}$/.test(s); }
 function newYork(date, opts) {
   var p = {}; opts.timeZone = 'America/New_York';
   new Intl.DateTimeFormat('en-US', opts).formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
@@ -629,7 +641,7 @@ function buildLead() {
     event: 'lead', lead_id: LEAD_ID,
     first_name: n.first_name, last_name: n.last_name, full_name: n.first_name + ' ' + n.last_name,
     phone: '+1' + person.phone, email: person.email,
-    address: '', address1: '', city: '',   // this page asks for the ZIP code only. Still sent, so nothing that reads them breaks
+    address: person.street, address1: person.street, city: '',   // the city is not asked. Still sent, so nothing that reads it breaks
     state: CLIENT.stateByZip[person.zip.slice(0, 2)] || '',
     zip_code: person.zip, zip: person.zip, country: 'US', homeowner: 'Yes',
     project_type: PROJECT_LABEL[S.project], timeline: TIMELINE_LABEL[S.timeline],
@@ -646,11 +658,11 @@ function buildLead() {
     lead_event_id: LEAD_ID, submitted_at: now.toISOString(), test: isTest(person.name)
   }, adFields());
 }
-function buildBooking() {
+function buildBooking() { // it carries everything itself, so it never has to be matched to a lead
   var n = nameFields(person.name);
   return Object.assign({
     event: 'booking', lead_id: LEAD_ID, first_name: n.first_name, last_name: n.last_name, phone: '+1' + person.phone, email: person.email,
-    zip: person.zip, zip_code: person.zip,
+    address: person.street, address1: person.street, zip: person.zip, zip_code: person.zip,
     estimate_day: day.long, estimate_date: day.date, estimate_window: win.send,
     submitted_at: new Date().toISOString(), test: isTest(person.name)
   }, adFields());
@@ -679,7 +691,9 @@ function isBot() { return $('website').value !== '' || $('bwebsite').value !== '
     e.target.value = o;
   });
 });
-$('zip').addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5); });
+['zip', 'bzip'].forEach(function (id) {
+  $(id).addEventListener('input', function (e) { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5); });
+});
 document.querySelectorAll('.f input').forEach(function (i) {
   i.addEventListener('input', function () { i.parentNode.classList.remove('bad'); });
 });
@@ -693,7 +707,7 @@ $('zipForm').addEventListener('submit', function (e) {
   e.preventDefault();
   if (Date.now() - paintedAt < 400) return; // the second half of a double tap on the screen before
   var zip = $('zip').value;
-  bad('zip', !/^\d{5}$/.test(zip));
+  bad('zip', !okZip(zip));
   if (focusFirstBad(e.target)) return;
   S.zip = zip;
   if (!ZIPS.has(zip)) {
@@ -707,10 +721,11 @@ $('zipForm').addEventListener('submit', function (e) {
 
 $('contactForm').addEventListener('submit', function (e) {
   e.preventDefault();
-  var p = { name: clean($('name').value), phone: digits($('phone').value), email: clean($('email').value), zip: S.zip };
+  var p = { name: clean($('name').value), phone: digits($('phone').value), email: clean($('email').value), street: clean($('street').value), zip: S.zip };
   bad('name', !okName(p.name));
   bad('phone', !okPhone(p.phone));
   bad('email', p.email !== '' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email));
+  bad('street', !okStreet(p.street));
   if (focusFirstBad(e.target)) return;
   person = p;
   if (!leadSent && !isBot()) {
@@ -760,11 +775,11 @@ function choices(box, list, first, second, label, onPick) {
 function ready() { $('request').disabled = !(day && win); $('pickErr').hidden = true; }
 function showPicker() {
   day = win = null;
-  $('pick').hidden = false; $('pickChoose').hidden = false; $('pickDone').hidden = true; $('winBox').hidden = true; $('w_bphone').hidden = true;
+  $('pick').hidden = false; $('pickChoose').hidden = false; $('pickDone').hidden = true; $('winBox').hidden = true; $('details').hidden = true;
   choices($('days'), openDays(), 'dow', 'md', 'long', function (d) { day = d; $('winBox').hidden = false; ready(); count('Day picked'); });
   choices($('wins'), CLIENT.visitTimes, 'name', 'hours', 'send', function (w) {
-    win = w; $('w_bphone').hidden = !BOOK; ready(); count('Time picked');
-    paintedAt = Date.now(); $('request').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); // on a small phone the button can be below the edge
+    win = w; $('details').hidden = !BOOK; hold('details'); ready(); count('Time picked');
+    paintedAt = Date.now(); $(BOOK ? 'details' : 'request').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); // on a phone what comes next can be below the edge
   });
   ready(); showVideo(); paintProof();
 }
@@ -789,7 +804,7 @@ function done(title, text, again) {
   text.split(/(\(\d{3}\) \d{3}-\d{4})/).forEach(function (t, i) { $('doneText').appendChild(el('span', i % 2 ? 'nw' : null, t)); }); // the phone number stays on one line
   toPick(true);
   $('doneTitle').focus({ preventScroll: true });
-  $('vid').style.pointerEvents = 'none'; setTimeout(function () { $('vid').style.pointerEvents = ''; }, 400); // the second half of a double tap must not start the video
+  hold('vid');
 }
 // The booking link has the headline above the picker. It goes once they answered, so the answer is on top
 function toPick(answered) {
@@ -799,11 +814,14 @@ function toPick(answered) {
 $('pickChoose').addEventListener('submit', function (e) {
   e.preventDefault();
   if (!day || !win || bookingSent || Date.now() - paintedAt < 400) return;
-  if (BOOK) { // the rest is on the form they sent. The phone number is what matches the two
-    var phone = digits($('bphone').value);
-    bad('bphone', !okPhone(phone));
+  if (BOOK) { // any ZIP code is fine here: a booking is never stopped for the area
+    var p = { name: clean($('bname').value), phone: digits($('bphone').value), email: '', street: clean($('bstreet').value), zip: $('bzip').value };
+    bad('bname', !okName(p.name));
+    bad('bphone', !okPhone(p.phone));
+    bad('bstreet', !okStreet(p.street));
+    bad('bzip', !okZip(p.zip));
     if (focusFirstBad(e.target)) return;
-    person = { name: '', phone: phone, email: '', zip: '' };
+    person = p;
   }
   if (!openDays().some(function (d) { return d.date === day.date; })) { // the page stayed open past midnight
     showPicker(); $('pickErr').textContent = 'That day is not open anymore. Pick another one.'; $('pickErr').hidden = false; return;
@@ -814,10 +832,11 @@ $('pickChoose').addEventListener('submit', function (e) {
     if (isTest(person.name) === 'No') count('Schedule');
   }
   lock();
-  done(BOOK ? 'Got it.' : 'Got it, ' + nameFields(person.name).first_name + '.',
+  done('Got it, ' + nameFields(person.name).first_name + '.',
     'You asked for ' + day.long + ', ' + win.say + '. The bath company will call you at ' + showPhone(person.phone) + ' to confirm the exact time.');
 });
 $('callFirst').addEventListener('click', function () {
+  if (Date.now() - paintedAt < 400) return; // the second half of a double tap on a time
   done('No problem.', BOOK
     ? 'The bath company has the form you sent. They will call you, and you can set a time with them then.'
     : 'The bath company will call you at ' + showPhone(person.phone) + '. You can ask your questions and set a time with them then.', true);
